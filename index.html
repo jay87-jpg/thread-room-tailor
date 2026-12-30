@@ -27,7 +27,7 @@ button,input,select{font:inherit;color:inherit}
 .stage .brand{font:800 26px "Bodoni Moda",serif;letter-spacing:.01em}
 .stage .brand span{font:400 15px Jost,sans-serif;display:block;color:var(--silver);letter-spacing:0}
 .diagram{flex:1;display:grid;place-items:center;min-height:0}
-.diagram svg{width:100%;max-width:460px;max-height:100%;height:auto;overflow:visible}
+.diagram svg{width:100%;height:100%;max-width:680px;overflow:visible}
 .garment{fill:rgba(247,247,244,.06);stroke:var(--chalk);stroke-width:2.5;stroke-linejoin:round;transition:d .35s cubic-bezier(.2,.8,.2,1)}
 .mline{stroke:var(--silver);stroke-width:2;stroke-dasharray:6 6;fill:none}
 .mtext{fill:var(--silver);font:500 15px Jost,sans-serif}
@@ -117,11 +117,11 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
 @media (max-width:1100px){.cols{grid-template-columns:1fr;gap:30px}}
 @media (max-width:900px){
   .split{grid-template-columns:minmax(0,1fr)}
-  .stage{position:sticky;top:0;height:auto;z-index:5;padding:10px 16px 6px;flex-direction:row;align-items:center;gap:12px}
-  .stage .brand{font-size:20px;min-width:96px}
+  .stage{position:sticky;top:0;height:auto;z-index:5;padding:8px 12px 6px;display:block}
+  .stage .brand{font-size:18px;position:absolute;left:14px;top:8px;z-index:1}
   .stage .brand span{display:none}
-  .diagram{flex:1}
-  .diagram svg{max-width:none;height:170px;width:100%}
+  .diagram{display:block}
+  .diagram svg{max-width:none;height:min(300px,36vh);width:100%}
   .stage .caption{display:none}
 }
 @media (max-width:420px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}.seg label{font-size:17px}}
@@ -262,9 +262,9 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
   const P = (x, y) => num(x) + ' ' + num(y);
 
   // Draw the garment from the numbers. Scale is fixed per garment so a bigger number draws a bigger piece.
-  const draw = () => {
+  const geom = src => {
     const g = gar(), D = g.def, cx = 210, y0 = 46;
-    const v = k => clamp(parseFloat(vals[k]) || D[k], D[k] * 0.6, D[k] * 1.18);
+    const v = k => clamp(parseFloat(src[k]) || D[k], D[k] * 0.6, D[k] * 1.18);
     const lines = [];
     let d;
     if (g.t === 'top') {
@@ -320,6 +320,36 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
       const lx = cx - h * fl - 18;
       lines.push(['length', `M${P(lx, y0)} V${num(hemY)}`, lx - 10, (y0 + hemY) / 2, true]);
     }
+    return { d, lines };
+  };
+  // Frame the drawing tightly around the largest size this garment can be drawn at,
+  // so the pattern fills the panel but still grows and shrinks with the numbers.
+  const boxes = {};
+  const pointsOf = path => {
+    const pts = []; let x = 0, y = 0;
+    path.replace(/([MLQHVZ])([^MLQHVZ]*)/g, (_, c, s) => {
+      const n = s.trim() ? s.trim().split(/[\s,]+/).map(Number) : [];
+      if (c === 'H') n.forEach(v => { x = v; pts.push([x, y]); });
+      else if (c === 'V') n.forEach(v => { y = v; pts.push([x, y]); });
+      else for (let i = 0; i + 1 < n.length; i += 2) { x = n[i]; y = n[i + 1]; pts.push([x, y]); }
+      return '';
+    });
+    return pts;
+  };
+  const fit = g => {
+    if (!boxes[g.id]) {
+      const big = {}; keys(g).forEach(k => big[k] = g.def[k] * 1.18);
+      const G = geom(big), pts = pointsOf(G.d);
+      G.lines.forEach(([, path, tx, ty, vert]) => { pts.push(...pointsOf(path)); if (vert) pts.push([tx - 12, ty - 50], [tx + 12, ty + 50]); else pts.push([tx - 60, ty - 16], [tx + 60, ty + 6]); });
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), pad = 14;
+      const x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
+      boxes[g.id] = [x0, y0, w, h].map(n => Math.round(n)).join(' ');
+    }
+    svg.setAttribute('viewBox', boxes[g.id]);
+  };
+  const draw = () => {
+    const g = gar(), { d, lines } = geom(vals);
+    fit(g);
     gpath.setAttribute('d', d);
     mg.innerHTML = '';
     const NS = 'http://www.w3.org/2000/svg';
