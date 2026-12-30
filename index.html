@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thread Room, tailoring for women, men and kids (sample)</title>
+<meta name="description" content="Sample tailoring studio site. Fill in your measurements and watch the pattern change shape, or book a visit to be measured at the studio.">
+<link rel="canonical" href="https://jay87-jpg.github.io/thread-room-tailor/">
+<meta property="og:title" content="Thread Room tailoring (sample)">
+<meta property="og:description" content="Send your measurements or book a fitting visit. Women, men and kids. Sample site.">
+<meta name="theme-color" content="#1E2350">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Thread Room (sample)","description":"Sample site for a tailoring studio. Replace with real details before launch."}</script>
+<style>
+:root{--navy:#1E2350;--chalk:#F7F7F4;--pink:#F2B8C6;--silver:#B9BEC9;--line:#D9DBE2;--slate:#4C5269;--rose:#B04A66}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chalk);color:var(--navy);font:400 19px/1.6 Jost,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--pink);color:var(--navy);padding:10px 16px;z-index:9}
+.skip:focus{top:12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.stage{position:sticky;top:0;height:100vh;background:var(--navy);color:var(--chalk);display:flex;flex-direction:column;padding:28px clamp(20px,3vw,44px)}
+.stage .brand{font:800 26px "Bodoni Moda",serif;letter-spacing:.01em}
+.stage .brand span{font:400 15px Jost,sans-serif;display:block;color:var(--silver);letter-spacing:0}
+.diagram{flex:1;display:grid;place-items:center;min-height:0}
+.diagram svg{width:100%;max-width:460px;max-height:100%;height:auto;overflow:visible}
+.garment{fill:rgba(247,247,244,.06);stroke:var(--chalk);stroke-width:2.5;stroke-linejoin:round;transition:d .35s cubic-bezier(.2,.8,.2,1)}
+.mline{stroke:var(--silver);stroke-width:2;stroke-dasharray:6 6;fill:none}
+.mtext{fill:var(--silver);font:500 15px Jost,sans-serif}
+.m.set .mtext{fill:var(--chalk)}
+.m.on .mline{stroke:var(--pink);stroke-dasharray:none;stroke-width:3}
+.m.on .mtext{fill:var(--pink);font-weight:600}
+.visiting .m{opacity:.35}
+.stage .caption{font-size:15px;color:var(--silver);margin:0}
+.paper{padding:clamp(28px,5vw,72px) clamp(20px,5vw,72px) 80px;min-width:0}
+.sample{font-size:15px;color:var(--slate);border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 30px}
+h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing:-.01em}
+.intro{font-size:22px;max-width:32ch;margin:18px 0 0;color:var(--slate)}
+.card{margin-top:44px;background:#fff;border:1px solid var(--line);padding:26px clamp(18px,3vw,32px) 30px;position:relative}
+.card::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:6px;background:repeating-linear-gradient(90deg,var(--navy) 0 1px,transparent 1px 10px)}
+.card h2{font:500 32px/1.1 "Bodoni Moda",serif;margin:8px 0 18px}
+.q{font-weight:600;font-size:17px;margin:20px 0 8px;color:var(--navy)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg div,.chips div{position:relative}
+.seg input,.chips input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:grid;place-items:center;text-align:center;min-height:54px;border:1px solid var(--navy);cursor:pointer;font-weight:500;padding:6px 8px;line-height:1.25}
+.seg label small{display:block;font-weight:400;font-size:14px;color:var(--slate)}
+.seg input:checked+label{background:var(--navy);color:var(--chalk)}
+.seg input:checked+label small{color:var(--silver)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--silver);border-radius:24px;cursor:pointer;font-weight:500;background:#fff}
+.chips input:checked+label{border-color:var(--navy);background:var(--navy);color:var(--chalk)}
+.seg input:focus-visible+label,.chips input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.meas{display:grid;gap:4px;margin-top:6px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow label{font-weight:600}
+.mrow label small{display:block;font-weight:400;color:var(--slate);font-size:15px}
+.mrow .in{display:flex;align-items:center;border-bottom:2px solid var(--navy)}
+.mrow input{width:100%;min-height:50px;border:0;background:transparent;font-size:22px;text-align:right;padding:0 6px}
+.mrow input::placeholder{color:#9A9FB0}
+.mrow input:focus{outline:none}
+.mrow .in:focus-within{border-color:var(--rose)}
+.mrow .u{color:var(--slate);font-size:16px}
+.visit[hidden],.meas[hidden]{display:none}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.days label{display:grid;place-items:center;align-content:center;min-height:62px;border:1px solid var(--navy);cursor:pointer;text-align:center;line-height:1.2;font-weight:500;padding:4px 2px}
+.days label small{font-weight:400;font-size:14px;color:var(--slate)}
+.days input:checked+label{background:var(--navy);color:var(--chalk)}
+.days input:checked+label small{color:var(--silver)}
+.days div{position:relative}.days input{position:absolute;opacity:0;pointer-events:none}
+.days input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.vnote{font-size:16px;color:var(--slate);margin:12px 0 0}
+.fabrics{margin-top:6px}
+.fabrics[hidden]{display:none}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.fgrid div{position:relative}
+.fgrid input{position:absolute;opacity:0;pointer-events:none}
+.fgrid label{display:flex;flex-direction:column;height:100%;border:1px solid var(--silver);background:#fff;cursor:pointer;overflow:hidden}
+.fgrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
+.fgrid label span{padding:8px 10px 10px;font-weight:600;font-size:16px;line-height:1.25}
+.fgrid label small{display:block;font-weight:400;font-size:14px;color:var(--slate);margin-top:2px}
+.fgrid .none{align-items:center;justify-content:center;text-align:center;min-height:140px}
+.fgrid input:checked+label{border:3px solid var(--navy)}
+.fgrid input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.fgrid .out{opacity:.55}
+.who{display:grid;gap:12px;margin-top:22px}
+.who label{display:grid;gap:4px;font-weight:600;font-size:17px}
+.who input,.who select{min-height:52px;border:1px solid var(--silver);padding:0 12px;background:#fff;width:100%}
+.send{margin-top:22px;width:100%;min-height:58px;border:0;background:var(--navy);color:var(--chalk);font-weight:600;font-size:19px;cursor:pointer;letter-spacing:.02em}
+.send:hover{background:#151938}
+.cmsg{margin:12px 0 0;font-size:17px;font-weight:500}
+.cmsg:empty{display:none}
+.cmsg.err{color:var(--rose)}
+.tip{font-size:16px;color:var(--slate);margin:14px 0 0}
+.work{margin-top:70px}
+.work h2,.studio h2{font:500 clamp(30px,4vw,44px)/1.1 "Bodoni Moda",serif;margin:0 0 6px}
+.work .lead{color:var(--slate);margin:0 0 24px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h3{font:500 26px/1.1 "Bodoni Moda",serif;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{border-bottom:1px solid var(--line)}
+.cols button{width:100%;text-align:left;background:none;border:0;padding:12px 0;min-height:56px;cursor:pointer;display:grid;gap:2px}
+.cols button b{font:500 21px/1.15 "Bodoni Moda",serif}
+.cols button span{font-size:15px;color:var(--slate)}
+.cols button:hover b{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
+.studio{margin-top:70px}
+.tel{font:800 clamp(28px,5vw,40px) "Bodoni Moda",serif;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:48px;margin:4px 0 10px}
+.studio p{margin:4px 0;color:var(--slate)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.wa{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:1px solid var(--navy);text-decoration:none;color:var(--navy);font-weight:600;background:none;cursor:pointer}
+.wa.solid{background:var(--navy);color:var(--chalk)}
+@media (max-width:1100px){.cols{grid-template-columns:1fr;gap:30px}}
+@media (max-width:900px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .stage{position:sticky;top:0;height:auto;z-index:5;padding:10px 16px 6px;flex-direction:row;align-items:center;gap:12px}
+  .stage .brand{font-size:20px;min-width:96px}
+  .stage .brand span{display:none}
+  .diagram{flex:1}
+  .diagram svg{max-width:none;height:170px;width:100%}
+  .stage .caption{display:none}
+}
+@media (max-width:420px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}.seg label{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.cols button.hasimg{grid-template-columns:72px minmax(0,1fr);column-gap:14px;align-items:center}
+.cols button.hasimg img{grid-row:1 / span 2;width:72px;height:90px;object-fit:cover;border:1px solid var(--line)}
+.studiopics{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:30px 28px;padding:6px}
+.studiopics[hidden]{display:none}
+.studiopics figure{margin:0}
+.studiopics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;outline:1px solid var(--navy);outline-offset:6px;background:var(--line)}
+.studiopics figcaption{font:500 18px/1.3 "Bodoni Moda",serif;margin-top:12px}
+</style>
+</head>
+<body>
+<a class="skip" href="#card">Skip to the measurement card</a>
+<div class="split">
+  <aside class="stage" aria-label="Pattern preview">
+    <div class="brand">Thread Room<span>Tailoring studio</span></div>
+    <div class="diagram">
+      <svg id="pat" viewBox="0 0 420 470" role="img" aria-label="Pattern drawing that follows your measurements">
+        <path class="garment" id="gpath" d=""/>
+        <g id="mgroup"></g>
+      </svg>
+    </div>
+    <p class="caption" id="caption">Change a number and the pattern changes shape.</p>
+  </aside>
+
+  <main class="paper" id="main">
+    <p class="sample">Sample site for a made-up studio. Names and numbers are placeholders.</p>
+    <h1>Thread Room</h1>
+    <p class="intro">Clothes cut to your measurements, for women, men and kids. Send your numbers, or come in and we'll measure you.</p>
+
+    <form class="card" id="card" novalidate>
+      <h2>Your order card</h2>
+
+      <p class="q" id="q-who">Who is it for?</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q-who">
+        <div><input type="radio" name="sec" id="s-w" value="women" checked><label for="s-w">Women</label></div>
+        <div><input type="radio" name="sec" id="s-m" value="men"><label for="s-m">Men</label></div>
+        <div><input type="radio" name="sec" id="s-k" value="kids"><label for="s-k">Kids</label></div>
+      </div>
+
+      <p class="q" id="q-what">What should we make?</p>
+      <div class="chips" role="radiogroup" aria-labelledby="q-what" id="garments"></div>
+
+      <p class="q" id="q-how">How should we get your measurements?</p>
+      <div class="seg two" role="radiogroup" aria-labelledby="q-how">
+        <div><input type="radio" name="mode" id="m-self" value="self" checked><label for="m-self">I'll measure now<small>Fill in the card below</small></label></div>
+        <div><input type="radio" name="mode" id="m-visit" value="visit"><label for="m-visit">Measure me at the studio<small>Book a visit</small></label></div>
+      </div>
+
+      <div class="meas" id="meas"></div>
+
+      <div class="visit" id="visit" hidden>
+        <p class="q" id="q-day">Which day?</p>
+        <div class="days" role="radiogroup" aria-labelledby="q-day" id="days"></div>
+        <p class="q" id="q-time">What time of day?</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q-time">
+          <div><input type="radio" name="slot" id="t1" value="Morning"><label for="t1">Morning</label></div>
+          <div><input type="radio" name="slot" id="t2" value="Afternoon"><label for="t2">Afternoon</label></div>
+          <div><input type="radio" name="slot" id="t3" value="Evening"><label for="t3">Evening</label></div>
+        </div>
+        <p class="vnote">We reply on WhatsApp with an exact time. A fitting takes about as long as a cup of tea. Placeholder: add your real opening hours.</p>
+      </div>
+
+      <div class="who">
+        <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
+        <label for="c-fab">Fabric<select id="c-fab" name="fabric"><option>I'll bring my own</option><option>Show me what you have</option></select></label>
+      </div>
+      <div class="fabrics" id="fabrics" hidden>
+        <p class="q" id="q-fab">Pick a fabric you like</p>
+        <div class="fgrid" role="radiogroup" aria-labelledby="q-fab" id="fgrid"></div>
+        <p class="vnote" id="fnote">Colours on screen can look different from the cloth. We'll show you the real piece at the fitting.</p>
+      </div>
+      <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="send" type="submit" id="send">Send card to the tailor</button>
+      <p class="cmsg" id="cmsg" role="status"></p>
+      <p class="tip" id="tip">Measure over thin clothes, tape snug but not tight. Leave out any you don't know, we'll take them at the fitting.</p>
+    </form>
+
+    <section class="work" aria-labelledby="h-w">
+      <h2 id="h-w">What we make</h2>
+      <p class="lead">Tap any item to start a card for it. Prices are given at the fitting.</p>
+      <div class="cols" id="cols"></div>
+      <p class="tip">Alterations too, for any of these: hems, sides and sleeves.</p>
+    </section>
+
+    <section class="studio" aria-labelledby="h-s">
+      <h2 id="h-s">The studio</h2>
+      <a class="tel" href="tel:+910000000000">+91 00000 00000</a>
+      <p>[Tailor's name], placeholder</p>
+      <p>Address: add yours. Hours: add yours.</p>
+      <p>The number above is a sample placeholder.</p>
+
+      <div class="links">
+        <button type="button" class="wa solid" id="bookvisit">Book a measuring visit</button>
+        <a class="wa" href="https://wa.me/910000000000" target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+      <ul class="studiopics" id="studiopics" aria-label="Photos of the studio" hidden></ul>
+    </section>
+  </main>
+</div>
+<script>
+(() => {
+  // Default sizes (cm) only shape the drawing until real numbers are typed. They are not size charts.
+  const G = {
+    women: [
+      { id: 'blouse', n: 'Blouse', d: 'Neck and sleeve to your design', t: 'top', flare: 1, def: { chest: 88, waist: 74, shoulder: 38, sleeve: 24, length: 38 } },
+      { id: 'kurti', n: 'Kurti', d: 'Straight or A-line, any length', t: 'top', flare: 1.25, def: { chest: 90, waist: 78, shoulder: 38, sleeve: 44, length: 96 } },
+      { id: 'dress', n: 'Dress', d: 'Flared or fitted', t: 'top', flare: 1.55, def: { chest: 88, waist: 72, shoulder: 37, sleeve: 20, length: 110 } },
+      { id: 'skirt', n: 'Skirt', d: 'Straight, A-line or flared', t: 'skirt', def: { waist: 72, hip: 96, length: 90 } },
+      { id: 'wtrousers', n: 'Trousers', d: 'Straight, tapered or palazzo', t: 'bottom', def: { waist: 72, hip: 96, length: 98 } }
+    ],
+    men: [
+      { id: 'shirt', n: 'Shirt', d: 'Collar, cuff and fit of your choice', t: 'top', flare: 1.02, def: { chest: 100, waist: 88, shoulder: 46, sleeve: 62, length: 76 } },
+      { id: 'kurta', n: 'Kurta', d: 'Short or long, lined or unlined', t: 'top', flare: 1.15, def: { chest: 102, waist: 92, shoulder: 46, sleeve: 62, length: 104 } },
+      { id: 'waistcoat', n: 'Waistcoat', d: 'For kurtas or shirts', t: 'top', flare: 1, nosleeve: true, def: { chest: 100, waist: 90, shoulder: 42, length: 66 } },
+      { id: 'mtrousers', n: 'Trousers', d: 'Flat front or pleated', t: 'bottom', def: { waist: 84, hip: 100, length: 102 } }
+    ],
+    kids: [
+      { id: 'frock', n: 'Frock', d: 'Party or everyday', t: 'top', flare: 1.6, def: { chest: 58, waist: 56, shoulder: 28, sleeve: 12, length: 60 } },
+      { id: 'kshirt', n: 'Shirt', d: 'School or casual', t: 'top', flare: 1.02, def: { chest: 64, waist: 62, shoulder: 30, sleeve: 40, length: 46 } },
+      { id: 'kkurta', n: 'Kurta', d: 'For festivals and functions', t: 'top', flare: 1.12, def: { chest: 64, waist: 62, shoulder: 30, sleeve: 42, length: 62 } },
+      { id: 'shorts', n: 'Shorts', d: 'Elastic or button waist', t: 'bottom', short: true, def: { waist: 56, hip: 66, length: 34 } }
+    ]
+  };
+  const HOW = { chest: 'Round the fullest part', waist: 'Round the natural waist', hip: 'Round the fullest part of the seat', shoulder: 'Point to point across the back', sleeve: 'Shoulder point to where the sleeve ends' };
+  const $ = id => document.getElementById(id);
+  const f = $('card'), meas = $('meas'), gpath = $('gpath'), mg = $('mgroup'), svg = $('pat');
+  let sec = 'women', gid = 'blouse', vals = {}, focusKey = null;
+  const val = n => (f.querySelector(`[name="${n}"]:checked`) || {}).value;
+  const gar = () => G[sec].find(g => g.id === gid);
+  const keys = g => g.t === 'top' ? ['chest', 'waist', 'shoulder', ...(g.nosleeve ? [] : ['sleeve']), 'length'] : ['waist', 'hip', 'length'];
+  const label = k => k === 'chest' ? (sec === 'women' ? 'Bust' : 'Chest') : k[0].toUpperCase() + k.slice(1);
+  const howTo = (g, k) => k === 'length' ? (g.t === 'top' ? 'Base of collar to where it should end' : 'Waist to where it should end, outside leg') : HOW[k];
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const num = s => Math.round(s * 10) / 10;
+  const P = (x, y) => num(x) + ' ' + num(y);
+
+  // Draw the garment from the numbers. Scale is fixed per garment so a bigger number draws a bigger piece.
+  const draw = () => {
+    const g = gar(), D = g.def, cx = 210, y0 = 46;
+    const v = k => clamp(parseFloat(vals[k]) || D[k], D[k] * 0.6, D[k] * 1.18);
+    const lines = [];
+    let d;
+    if (g.t === 'top') {
+      const sleeveDef = g.nosleeve ? 0 : D.sleeve;
+      const kx = 165 / (1.18 * Math.max(D.shoulder / 2 + sleeveDef * 0.34 + 8, D.chest / 4 * g.flare * 1.05));
+      const ky = 380 / (1.18 * Math.max(D.length, sleeveDef * 0.94 + 10));
+      const k = Math.min(kx, ky);
+      const sh = v('shoulder') / 2 * k, ch = v('chest') / 4 * k, wa = v('waist') / 4 * k, L = v('length') * k;
+      const hem = Math.max(ch, wa) * g.flare;
+      const armY = Math.min(y0 + 8 + v('chest') * k * 0.21, y0 + L * 0.7);
+      const waistY = Math.min(y0 + v('chest') * 0.45 * k, y0 + L);
+      const n = sh * 0.36, shY = y0 + sh * 0.12;
+      const side = s => {
+        const pts = [[cx + s * n, y0], [cx + s * sh, shY]];
+        let sleeveEnd = null;
+        if (!g.nosleeve) {
+          const S = v('sleeve') * k, dx = s * 0.34, dy = 0.94, w = (armY - shY) * 0.9;
+          const o = [cx + s * sh + dx * S, shY + dy * S];
+          const i = [o[0] - s * 0.94 * w * 0.8, o[1] + 0.34 * w * 0.8];
+          pts.push(o, i); sleeveEnd = o;
+        }
+        pts.push([cx + s * ch, armY]);
+        return { pts, sleeveEnd };
+      };
+      const L_ = side(-1), R_ = side(1);
+      const hemY = y0 + L, wl = [cx - wa, waistY], wr = [cx + wa, waistY];
+      const neckDrop = g.id === 'waistcoat' ? (armY - y0) * 1.1 : n * 0.9;
+      d = 'M' + L_.pts.map(p => P(...p)).join(' L');
+      if (waistY < hemY - 2) d += ` Q${P(cx - wa - 2, (armY + waistY) / 2)} ${P(...wl)} L${P(cx - hem, hemY)}`;
+      else d += ` L${P(cx - wa, hemY)}`;
+      d += ` Q${P(cx, hemY + (g.flare > 1.2 ? 14 : 4))} ` + (waistY < hemY - 2 ? `${P(cx + hem, hemY)} L${P(...wr)} Q${P(cx + wa + 2, (armY + waistY) / 2)} ` : `${P(cx + wa, hemY)} L`);
+      d += R_.pts.slice().reverse().map(p => P(...p)).join(' L');
+      d += g.id === 'waistcoat' ? ` L${P(cx, y0 + neckDrop)} Z` : ` Q${P(cx, y0 + neckDrop * 2)} ${P(cx - n, y0)} Z`;
+      lines.push(['shoulder', `M${P(cx - sh, y0 - 14)} H${num(cx + sh)}`, cx, y0 - 22]);
+      const lx = cx + ch * 0.5;
+      lines.push(['chest', `M${P(cx - ch, armY + 6)} H${num(cx + ch)}`, lx - 10, armY - 2, false, 'end']);
+      lines.push(['waist', `M${P(cx - wa, Math.min(waistY, hemY - 4))} H${num(cx + wa)}`, lx - 10, Math.min(waistY, hemY - 4) + 20, false, 'end']);
+      if (R_.sleeveEnd) { const [ox, oy] = R_.sleeveEnd; lines.push(['sleeve', `M${P(cx + sh + 12, shY - 8)} L${P(ox + 12, oy - 8)}`, ox, oy + 24]); }
+      lines.push(['length', `M${P(lx, y0 + 6)} V${num(hemY)}`, lx + 18, (y0 + hemY) / 2, true]);
+    } else {
+      const skirt = g.t === 'skirt', fl = skirt ? 1.35 : 1;
+      const k = Math.min(165 / (1.18 * D.hip / 4 * fl), 380 / (1.18 * D.length));
+      const w = v('waist') / 4 * k, h = Math.max(v('hip') / 4 * k, w + 4), L = v('length') * k;
+      const rise = Math.min(L * 0.5, v('hip') * 0.27 * k), hipY = y0 + rise * 0.65, crotchY = y0 + rise, hemY = y0 + L;
+      if (skirt) {
+        d = `M${P(cx - w, y0)} Q${P(cx - h, y0 + rise * 0.3)} ${P(cx - h, hipY)} L${P(cx - h * fl, hemY)} Q${P(cx, hemY + 12)} ${P(cx + h * fl, hemY)} L${P(cx + h, hipY)} Q${P(cx + h, y0 + rise * 0.3)} ${P(cx + w, y0)} Z`;
+      } else {
+        const outer = h * (g.short ? 1.02 : 0.9), legW = h * (g.short ? 0.95 : 0.78);
+        d = `M${P(cx - w, y0)} Q${P(cx - h, y0 + rise * 0.3)} ${P(cx - h, hipY)} L${P(cx - outer, hemY)} L${P(cx - outer + legW, hemY)} L${P(cx, crotchY)} L${P(cx + outer - legW, hemY)} L${P(cx + outer, hemY)} L${P(cx + h, hipY)} Q${P(cx + h, y0 + rise * 0.3)} ${P(cx + w, y0)} Z`;
+      }
+      lines.push(['waist', `M${P(cx - w, y0 - 14)} H${num(cx + w)}`, cx, y0 - 22]);
+      lines.push(['hip', `M${P(cx - h, hipY)} H${num(cx + h)}`, cx, hipY - 8]);
+      const lx = cx - h * fl - 18;
+      lines.push(['length', `M${P(lx, y0)} V${num(hemY)}`, lx - 10, (y0 + hemY) / 2, true]);
+    }
+    gpath.setAttribute('d', d);
+    mg.innerHTML = '';
+    const NS = 'http://www.w3.org/2000/svg';
+    lines.forEach(([k, path, tx, ty, vert, anchor]) => {
+      const grp = document.createElementNS(NS, 'g'); grp.setAttribute('class', 'm' + (vals[k] ? ' set' : '') + (focusKey === k ? ' on' : '')); grp.dataset.m = k;
+      const pl = document.createElementNS(NS, 'path'); pl.setAttribute('class', 'mline'); pl.setAttribute('d', path);
+      const tt = document.createElementNS(NS, 'text'); tt.setAttribute('class', 'mtext'); tt.setAttribute('x', num(tx)); tt.setAttribute('y', num(ty)); tt.setAttribute('text-anchor', anchor || 'middle');
+      if (vert) tt.setAttribute('transform', `rotate(-90 ${num(tx)} ${num(ty)})`);
+      tt.textContent = label(k) + (vals[k] ? ' ' + vals[k] + ' cm' : '');
+      grp.append(pl, tt); mg.appendChild(grp);
+    });
+    svg.setAttribute('aria-label', `${gar().n} pattern for ${sec}` + (Object.keys(vals).length ? ', drawn to your measurements' : ', standard shape'));
+  };
+
+  const buildGarments = () => {
+    const box = $('garments'); box.innerHTML = '';
+    if (!G[sec].some(g => g.id === gid)) gid = G[sec][0].id;
+    G[sec].forEach(g => {
+      const d = document.createElement('div');
+      d.innerHTML = `<input type="radio" name="gar" id="g-${g.id}" value="${g.id}"${g.id === gid ? ' checked' : ''}><label for="g-${g.id}">${g.n}</label>`;
+      d.querySelector('input').addEventListener('change', () => { gid = g.id; buildMeas(); save(); });
+      box.appendChild(d);
+    });
+  };
+  const buildMeas = () => {
+    const g = gar(); meas.innerHTML = '';
+    keys(g).forEach(k => {
+      const row = document.createElement('div'); row.className = 'mrow';
+      row.innerHTML = `<label for="m-${k}">${label(k)}<small>${howTo(g, k)}</small></label><span class="in"><input id="m-${k}" name="m-${k}" inputmode="decimal" autocomplete="off" placeholder="${g.def[k]}"><span class="u">cm</span></span>`;
+      const inp = row.querySelector('input'); inp.value = vals[k] || '';
+      inp.addEventListener('focus', () => { focusKey = k; draw(); });
+      inp.addEventListener('blur', () => { focusKey = null; draw(); });
+      inp.addEventListener('input', () => { const s = inp.value.replace(/[^0-9.]/g, '').slice(0, 5); inp.value = s; if (s && parseFloat(s) > 0) vals[k] = s; else delete vals[k]; draw(); save(); });
+      meas.appendChild(row);
+    });
+    draw();
+  };
+  const setMode = m => {
+    const visit = m === 'visit';
+    meas.hidden = visit; $('visit').hidden = !visit;
+    document.querySelector('.stage').classList.toggle('visiting', visit);
+    $('send').textContent = visit ? 'Request a measuring visit' : 'Send card to the tailor';
+    $('tip').hidden = visit;
+    $('caption').textContent = visit ? "We'll take every measurement at the studio." : 'Change a number and the pattern changes shape.';
+    $('cmsg').textContent = '';
+  };
+
+  // Day buttons: today and the next 6 days.
+  for (let i = 0; i < 7; i++) {
+    const dt = new Date(); dt.setDate(dt.getDate() + i);
+    const iso = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const top = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : dt.toLocaleDateString('en-IN', { weekday: 'short' });
+    const w = document.createElement('div');
+    w.innerHTML = `<input type="radio" name="day" id="d${i}" value="${iso}"><label for="d${i}">${top}<small>${dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</small></label>`;
+    $('days').appendChild(w);
+  }
+
+  // Catalogue grouped by section. Tapping an item sets up the card for it.
+  const cols = $('cols');
+  [['women', 'Women'], ['men', 'Men'], ['kids', 'Kids']].forEach(([s, title]) => {
+    const c = document.createElement('div'); c.innerHTML = `<h3>${title}</h3><ul></ul>`;
+    G[s].forEach(g => {
+      const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = `<b>${g.n}</b><span>${g.d}</span>`; b.dataset.gid = g.id; b.setAttribute('aria-label', `Start a card for ${title.toLowerCase()}'s ${g.n.toLowerCase()}`);
+      b.onclick = () => pick(s, g.id);
+      li.appendChild(b); c.querySelector('ul').appendChild(li);
+    });
+    cols.appendChild(c);
+  });
+
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pick = (s, id, mode) => {
+    sec = s; gid = id; f.querySelector(`[name=sec][value=${s}]`).checked = true;
+    if (mode) { f.querySelector(`[name=mode][value=${mode}]`).checked = true; setMode(mode); }
+    buildGarments(); buildMeas(); buildFabrics(); save();
+    f.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+  };
+  $('bookvisit').onclick = () => pick(sec, gid, 'visit');
+  f.querySelectorAll('[name=sec]').forEach(r => r.addEventListener('change', () => { sec = r.value; buildGarments(); buildMeas(); buildFabrics(); save(); }));
+  f.querySelectorAll('[name=mode]').forEach(r => r.addEventListener('change', () => setMode(r.value)));
+
+  // Fabric gallery. The studio edits fabrics.json from admin.html; customers only read it.
+  let FAB = [];
+  const fabBox = $('fabrics'), fgrid = $('fgrid');
+  const buildFabrics = () => {
+    const keep = val('fabpick');
+    fgrid.innerHTML = '';
+    const list = FAB.filter(x => x.inStock !== false && (!x.for || !x.for.length || x.for.includes(sec)));
+    const add = (id, html, cls) => {
+      const d = document.createElement('div');
+      d.innerHTML = `<input type="radio" name="fabpick" id="fp-${id}"><label for="fp-${id}" class="${cls || ''}">${html}</label>`;
+      d.querySelector('input').value = id; fgrid.appendChild(d);
+    };
+    list.forEach(x => {
+      const safe = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      add(x.id, `<img src="${safe(x.image)}" alt="" loading="lazy"><span>${safe(x.name)}<small>${safe(x.type)}</small></span>`);
+    });
+    add('studio', '<span>Not sure yet<small>Show me at the studio</small></span>', 'none');
+    const pickEl = fgrid.querySelector(`[name=fabpick][value="${keep}"]`) || fgrid.querySelector('[name=fabpick][value=studio]');
+    pickEl.checked = true;
+    $('fnote').textContent = list.length ? 'Colours on screen can look different from the cloth. We\'ll show you the real piece at the fitting.' : 'No fabrics are listed for this section yet. We\'ll show you what we have at the studio.';
+  };
+  const fabName = () => { const id = val('fabpick'); const x = FAB.find(y => y.id === id); return x ? `${x.name} (${x.type})` : 'Not sure yet, show me at the studio'; };
+  f.elements.fabric.addEventListener('change', () => { fabBox.hidden = f.elements.fabric.value !== 'Show me what you have'; });
+  fetch('fabrics.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).then(j => { FAB = Array.isArray(j) ? j : []; buildFabrics(); }).catch(() => buildFabrics());
+
+  const save = () => { try { localStorage.setItem('thread-room-card2', JSON.stringify({ sec, gid, vals, name: f.elements.name.value.trim() })); } catch (_) {} };
+  f.elements.name.addEventListener('input', save);
+  const fabText = () => f.elements.fabric.value === 'Show me what you have' ? 'Show me what you have. I like: ' + fabName() : f.elements.fabric.value;
+  const m = $('cmsg');
+  const fail = (msg, el) => { m.textContent = msg; m.classList.add('err'); if (el) el.focus(); };
+  f.addEventListener('submit', e => {
+    e.preventDefault(); if (f.elements.website.value) return;
+    const g = gar(), who = sec === 'kids' ? 'Kids' : sec === 'men' ? 'Men' : 'Women', name = f.elements.name.value.trim();
+    let text;
+    if (val('mode') === 'visit') {
+      if (!val('day')) return fail('Pick a day for your visit.', f.querySelector('[name=day]'));
+      if (!val('slot')) return fail('Pick morning, afternoon or evening.', f.querySelector('[name=slot]'));
+      if (!name) return fail('Add your name.', f.elements.name);
+      const day = new Date(val('day') + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+      text = `Hello Thread Room, I would like to come in to be measured.\nFor: ${who}, ${g.n}\nDay: ${day}, ${val('slot').toLowerCase()}\nFabric: ${fabText()}\nName: ${name}`;
+    } else {
+      if (!name) return fail('Add your name so we know whose card it is.', f.elements.name);
+      const lines = keys(g).map(k => `${label(k)}: ${vals[k] ? vals[k] + ' cm' : 'take at fitting'}`).join('\n');
+      text = `Hello Thread Room, here is my measurement card.\nFor: ${who}, ${g.n}\n${lines}\nFabric: ${fabText()}\nName: ${name}`;
+    }
+    save();
+    window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    m.classList.remove('err');
+    m.textContent = 'WhatsApp opened with your ' + (val('mode') === 'visit' ? 'visit request' : 'card') + '. Press send there to finish.';
+  });
+
+  try { const s = JSON.parse(localStorage.getItem('thread-room-card2') || 'null'); if (s && G[s.sec]) { sec = s.sec; gid = s.gid; vals = s.vals || {}; f.querySelector(`[name=sec][value=${sec}]`).checked = true; f.elements.name.value = s.name || ''; } } catch (_) {}
+  buildGarments(); buildMeas(); setMode('self');
+})();
+</script>
+<script>
+// Photos added by the business in photos.html. Nothing shows until they add some.
+(() => {
+  const mk = (src, alt, cls) => { const i = new Image(); i.src = src; i.alt = alt || ''; if (cls) i.className = cls; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  fetch('media.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(m => { if (!m) return; const store = Array.isArray(m.store) ? m.store : [], prod = m.products || {};
+document.querySelectorAll('#cols button[data-gid]').forEach(b => { const p = prod[b.dataset.gid]; if (!p) return; b.classList.add('hasimg'); b.prepend(mk(p.photo, '')); });
+    if (!store.length) return;
+    const ul = document.getElementById('studiopics');
+    store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Thread Room studio')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
+    ul.hidden = false;
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

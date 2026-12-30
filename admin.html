@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thread Room fabrics admin (sample)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1E2350;--chalk:#F7F7F4;--pink:#F2B8C6;--silver:#B9BEC9;--line:#D9DBE2;--slate:#4C5269;--rose:#B04A66;--ok:#1F6B47}
+*{box-sizing:border-box}
+body{margin:0;background:var(--chalk);color:var(--navy);font:400 18px/1.55 Jost,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+header{background:var(--navy);color:var(--chalk);padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font:800 22px "Bodoni Moda",serif}
+header span{color:var(--silver);font-size:15px}
+header a{margin-left:auto;color:var(--chalk);min-height:44px;display:inline-flex;align-items:center}
+.wrap{width:min(980px,100% - 32px);margin:0 auto;padding:28px 0 60px}
+h1{font:800 clamp(34px,5vw,52px)/1 "Bodoni Moda",serif;margin:0 0 8px}
+h2{font:500 28px/1.1 "Bodoni Moda",serif;margin:0 0 12px}
+.lead{color:var(--slate);margin:0 0 26px;max-width:60ch}
+.box{background:#fff;border:1px solid var(--line);padding:22px;margin-bottom:24px}
+.box[hidden]{display:none}
+label{display:grid;gap:4px;font-weight:600;font-size:16px;margin-bottom:14px}
+label small{font-weight:400;color:var(--slate);font-size:15px}
+input[type=text],input[type=password],textarea{min-height:50px;border:1px solid var(--silver);padding:10px 12px;background:#fff;width:100%}
+textarea{min-height:80px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;border:0;padding:0}
+.checks legend{font-weight:600;font-size:16px;margin-bottom:6px;padding:0}
+.checks label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--silver);font-weight:500;margin:0;cursor:pointer}
+.checks input{width:20px;height:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:50px;padding:0 20px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-weight:600;cursor:pointer}
+.btn.solid{background:var(--navy);color:var(--chalk)}
+.btn.warn{border-color:var(--rose);color:var(--rose)}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{margin:12px 0 0;font-weight:500}
+.msg:empty{display:none}
+.msg.err{color:var(--rose)}
+.msg.ok{color:var(--ok)}
+.steps{margin:0 0 14px;padding-left:22px;color:var(--slate);font-size:16px}
+.steps li{margin:4px 0}
+.list{display:grid;gap:12px}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);padding:10px}
+.item img{width:96px;height:96px;object-fit:cover;background:var(--line);display:block}
+.item b{font:500 21px/1.15 "Bodoni Moda",serif;display:block}
+.item .meta{color:var(--slate);font-size:15px}
+.item .acts{display:flex;flex-direction:column;gap:6px}
+.item .acts .btn{min-height:44px;padding:0 14px;font-size:15px}
+.item.out{opacity:.65}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--silver);padding:0 8px;margin-right:4px}
+.preview{width:120px;height:120px;object-fit:cover;border:1px solid var(--line);display:block;margin-top:6px}
+.preview[hidden]{display:none}
+.empty{color:var(--slate)}
+@media (max-width:560px){.item{grid-template-columns:72px minmax(0,1fr)}.item img{width:72px;height:72px}.item .acts{grid-column:1 / -1;flex-direction:row;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><b>Thread Room</b><span>Fabrics admin, for the studio only</span><a href="photos.html">Business and product photos</a><a href="./" style="margin-left:16px">Back to the site</a></header>
+<main class="wrap">
+  <h1>Fabrics</h1>
+  <p class="lead">Fabrics you add here show up for customers who pick "Show me what you have" on the order card. Changes reach the live site about a minute after you save.</p>
+
+  <section class="box" id="login" aria-labelledby="h-login">
+    <h2 id="h-login">Connect to GitHub</h2>
+    <p class="lead" style="margin-bottom:12px">This page saves fabrics into the site's GitHub repo, so it needs a GitHub access token once.</p>
+    <ol class="steps">
+      <li>On GitHub, open Settings, then Developer settings, then Fine-grained tokens, and choose Generate new token.</li>
+      <li>Under Repository access, choose Only select repositories, then pick <b>thread-room-tailor</b>.</li>
+      <li>Under Permissions, set Contents to Read and write. Nothing else is needed.</li>
+      <li>Copy the token and paste it below. Don't send it to anyone.</li>
+    </ol>
+    <label for="tok">Access token<input id="tok" type="password" autocomplete="off" spellcheck="false"></label>
+    <label style="display:flex;align-items:center;gap:10px;font-weight:500"><input type="checkbox" id="remember" style="width:20px;height:20px"> Remember on this device</label>
+    <div class="row"><button class="btn solid" id="connect" type="button">Connect</button></div>
+    <p class="msg" id="lmsg" role="status"></p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="box" aria-labelledby="h-form">
+      <h2 id="h-form">Add a fabric</h2>
+      <form id="ff" novalidate>
+        <label for="f-name">Fabric name<input type="text" id="f-name" placeholder="Indigo block print"></label>
+        <label for="f-type">Material<small>For example cotton, linen, silk, rayon</small><input type="text" id="f-type" placeholder="Cotton"></label>
+        <fieldset class="checks"><legend>Show it for</legend>
+          <label><input type="checkbox" name="for" value="women" checked> Women</label>
+          <label><input type="checkbox" name="for" value="men" checked> Men</label>
+          <label><input type="checkbox" name="for" value="kids" checked> Kids</label>
+        </fieldset>
+        <label for="f-note">Note <small>(optional, not shown on the site, but stored in a public file, so keep it free of private details)</small><textarea id="f-note" placeholder="Shelf 3, about 6 metres left"></textarea></label>
+        <label for="f-photo">Photo<small id="photohint">A clear, close photo in daylight works best. It is resized before upload.</small><input type="file" id="f-photo" accept="image/*"></label>
+        <img class="preview" id="prev" alt="" hidden>
+        <div class="row"><button class="btn solid" type="submit" id="save">Save fabric</button><button class="btn" type="button" id="cancel" hidden>Cancel edit</button></div>
+        <p class="msg" id="fmsg" role="status"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="h-list">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 id="h-list" style="margin:0">Your fabrics</h2><button class="btn warn" type="button" id="logout">Forget token</button></div>
+      <div class="list" id="list"></div>
+      <p class="msg" id="listmsg" role="status"></p>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const REPO = 'jay87-jpg/thread-room-tailor', BRANCH = 'main', DIR = '';
+  const PRE = DIR ? DIR + '/' : '';
+  const API = `https://api.github.com/repos/${REPO}/contents/`;
+  const RAW = `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${PRE}`;
+  const KEY = 'thread-room-admin-token';
+  const $ = id => document.getElementById(id);
+  let token = '', list = [], sha = '', editing = null, busy = false;
+  try { token = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (_) {}
+
+  const b64 = s => btoa(unescape(encodeURIComponent(s)));
+  const unb64 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+  const gh = async (path, opts = {}) => {
+    const r = await fetch(API + path, { ...opts, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+    if (r.status === 401 || r.status === 403) throw new Error('GitHub refused the token. Check it has Contents: Read and write on thread-room-tailor, and has not expired.');
+    if (r.status === 409 || (r.status === 422 && opts.method === 'PUT')) throw new Error('The fabric list changed somewhere else. Reload this page and try again.');
+    if (!r.ok && r.status !== 404) throw new Error('GitHub answered with error ' + r.status + '. Try again in a minute.');
+    return r;
+  };
+  const say = (el, text, kind) => { const m = $(el); m.textContent = text; m.className = 'msg' + (kind ? ' ' + kind : ''); };
+  const slug = s => (s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'fabric').slice(0, 40);
+  const safe = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  const load = async () => {
+    const r = await gh(`${PRE}fabrics.json?ref=${BRANCH}`);
+    if (r.status === 404) { list = []; sha = ''; return; }
+    const j = await r.json(); sha = j.sha; list = JSON.parse(unb64(j.content));
+    if (!Array.isArray(list)) list = [];
+  };
+  const saveList = async msg => {
+    const body = { message: msg, content: b64(JSON.stringify(list, null, 2) + '\n'), branch: BRANCH };
+    if (sha) body.sha = sha;
+    const r = await gh(`${PRE}fabrics.json`, { method: 'PUT', body: JSON.stringify(body) });
+    const j = await r.json(); sha = j.content.sha;
+  };
+  // Shrink the photo in the browser so uploads stay small (max 1200 px, JPEG).
+  const shrink = file => new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.82));
+    };
+    img.onerror = () => rej(new Error('That file could not be read as a picture. Try a JPG or PNG photo.'));
+    img.src = url;
+  });
+  const deleteFile = async path => {
+    if (!path || !path.startsWith('fabrics/')) return;
+    const r = await gh(`${PRE}${path}?ref=${BRANCH}`); if (r.status === 404) return;
+    const j = await r.json();
+    await gh(`${PRE}${path}`, { method: 'DELETE', body: JSON.stringify({ message: 'Remove fabric photo ' + path, sha: j.sha, branch: BRANCH }) });
+  };
+
+  const render = () => {
+    const box = $('list'); box.innerHTML = '';
+    if (!list.length) { box.innerHTML = '<p class="empty">No fabrics yet. Add the first one above.</p>'; return; }
+    list.forEach((x, i) => {
+      const d = document.createElement('div'); d.className = 'item' + (x.inStock === false ? ' out' : '');
+      const src = x._preview || (/^https?:/.test(x.image) ? x.image : RAW + x.image);
+      d.innerHTML = `<img src="${safe(src)}" alt=""><div><b>${safe(x.name)}</b><div class="meta">${safe(x.type)}</div><div class="meta">${(x.for || []).map(s => `<span class="tag">${safe(s)}</span>`).join('')}${x.inStock === false ? ' <span class="tag">Hidden: out of stock</span>' : ''}</div>${x.note ? `<div class="meta">${safe(x.note)}</div>` : ''}</div><div class="acts"><button class="btn" type="button" data-a="edit">Edit</button><button class="btn" type="button" data-a="stock">${x.inStock === false ? 'Back in stock' : 'Out of stock'}</button><button class="btn warn" type="button" data-a="del">Remove</button></div>`;
+      d.querySelectorAll('button').forEach(b => b.onclick = () => act(b.dataset.a, i, b));
+      box.appendChild(d);
+    });
+  };
+  const lock = on => { busy = on; document.querySelectorAll('#app button').forEach(b => b.disabled = on); };
+  const act = async (a, i, btn) => {
+    if (busy) return; const x = list[i];
+    if (a === 'edit') {
+      editing = i; $('f-name').value = x.name; $('f-type').value = x.type || ''; $('f-note').value = x.note || '';
+      document.querySelectorAll('[name=for]').forEach(c => c.checked = (x.for || []).includes(c.value));
+      $('h-form').textContent = 'Edit ' + x.name; $('save').textContent = 'Save changes'; $('cancel').hidden = false;
+      $('photohint').textContent = 'Leave empty to keep the current photo.';
+      $('prev').src = x._preview || RAW + x.image; $('prev').hidden = false;
+      $('f-name').focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+    }
+    if (a === 'del' && !confirm(`Remove ${x.name}? Customers will stop seeing it.`)) return;
+    lock(true); say('listmsg', 'Saving…');
+    try {
+      if (a === 'stock') { x.inStock = x.inStock === false; await saveList((x.inStock ? 'Back in stock: ' : 'Out of stock: ') + x.name); }
+      if (a === 'del') { list.splice(i, 1); await saveList('Remove fabric ' + x.name); await deleteFile(x.image).catch(() => {}); }
+      say('listmsg', 'Saved. The live site updates in about a minute.', 'ok');
+    } catch (e) { say('listmsg', e.message, 'err'); await load().catch(() => {}); }
+    lock(false); render();
+  };
+  const resetForm = () => {
+    editing = null; $('ff').reset(); $('prev').hidden = true;
+    $('h-form').textContent = 'Add a fabric'; $('save').textContent = 'Save fabric'; $('cancel').hidden = true;
+    $('photohint').textContent = 'A clear, close photo in daylight works best. It is resized before upload.';
+  };
+  $('cancel').onclick = () => { resetForm(); say('fmsg', ''); };
+  $('f-photo').addEventListener('change', () => { const fl = $('f-photo').files[0]; if (fl) { $('prev').src = URL.createObjectURL(fl); $('prev').hidden = false; } });
+  $('ff').addEventListener('submit', async e => {
+    e.preventDefault(); if (busy) return;
+    const name = $('f-name').value.trim(), type = $('f-type').value.trim(), note = $('f-note').value.trim();
+    const fr = [...document.querySelectorAll('[name=for]:checked')].map(c => c.value);
+    const file = $('f-photo').files[0];
+    if (!name) { say('fmsg', 'Add a fabric name.', 'err'); $('f-name').focus(); return; }
+    if (!fr.length) { say('fmsg', 'Tick at least one of Women, Men or Kids.', 'err'); return; }
+    if (editing === null && !file) { say('fmsg', 'Add a photo of the fabric.', 'err'); $('f-photo').focus(); return; }
+    lock(true); say('fmsg', file ? 'Uploading the photo…' : 'Saving…');
+    try {
+      await load();
+      let image = editing !== null ? list[editing] && list[editing].image : '', preview;
+      const old = image;
+      if (file) {
+        const data = await shrink(file); preview = data;
+        image = `fabrics/${slug(name)}-${Date.now().toString(36)}.jpg`;
+        await gh(`${PRE}${image}`, { method: 'PUT', body: JSON.stringify({ message: 'Add fabric photo ' + name, content: data.split(',')[1], branch: BRANCH }) });
+      }
+      const entry = { id: editing !== null ? list[editing].id : slug(name) + '-' + Date.now().toString(36), name, type, for: fr, image, note, inStock: editing !== null ? list[editing].inStock !== false : true };
+      if (editing !== null) list[editing] = entry; else list.push(entry);
+      say('fmsg', 'Saving the fabric list…');
+      await saveList((editing !== null ? 'Update fabric ' : 'Add fabric ') + name);
+      if (file && old && old !== image) await deleteFile(old).catch(() => {});
+      if (preview) entry._preview = preview;
+      resetForm(); render();
+      say('fmsg', `${name} is saved. The live site shows it in about a minute.`, 'ok');
+    } catch (err) { say('fmsg', err.message, 'err'); }
+    lock(false);
+  });
+  const start = async () => {
+    say('lmsg', 'Connecting…');
+    try {
+      await load();
+      $('login').hidden = true; $('app').hidden = false; render();
+    } catch (e) { say('lmsg', e.message, 'err'); $('login').hidden = false; $('app').hidden = true; }
+  };
+  $('connect').onclick = () => {
+    token = $('tok').value.trim(); if (!token) { say('lmsg', 'Paste the access token first.', 'err'); return; }
+    try { ($('remember').checked ? localStorage : sessionStorage).setItem(KEY, token); } catch (_) {}
+    $('tok').value = ''; start();
+  };
+  $('logout').onclick = () => { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (_) {} token = ''; $('app').hidden = true; $('login').hidden = false; say('lmsg', 'Token removed from this device.', 'ok'); };
+  if (token) start();
+})();
+</script>
+</body>
+</html>

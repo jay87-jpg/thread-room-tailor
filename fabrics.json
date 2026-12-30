@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sample-stripe",
+    "name": "Blue stripe",
+    "type": "Cotton, sample",
+    "for": ["men", "kids"],
+    "image": "fabrics/sample-stripe.svg",
+    "note": "Placeholder swatch. Replace with a photo of a real fabric.",
+    "inStock": true
+  },
+  {
+    "id": "sample-check",
+    "name": "Red check",
+    "type": "Cotton, sample",
+    "for": ["men", "kids"],
+    "image": "fabrics/sample-check.svg",
+    "note": "Placeholder swatch. Replace with a photo of a real fabric.",
+    "inStock": true
+  },
+  {
+    "id": "sample-linen",
+    "name": "Natural linen",
+    "type": "Linen, sample",
+    "for": ["women", "men"],
+    "image": "fabrics/sample-linen.svg",
+    "note": "Placeholder swatch. Replace with a photo of a real fabric.",
+    "inStock": true
+  },
+  {
+    "id": "sample-floral",
+    "name": "Pink floral",
+    "type": "Rayon, sample",
+    "for": ["women", "kids"],
+    "image": "fabrics/sample-floral.svg",
+    "note": "Placeholder swatch. Replace with a photo of a real fabric.",
+    "inStock": true
+  }
+]
