@@ -1,145 +1,246 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Thread Room, tailoring for women, men and kids (sample)</title>
-<meta name="description" content="Sample tailoring studio site. Fill in your measurements and watch the pattern change shape, or book a visit to be measured at the studio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thread Room | Tailoring studio in Tolichowki, Hyderabad</title>
+<meta name="description" content="Clothes cut to your measurements for women, men and kids. Send your measurements, or book a visit and we measure you. Thread Room, Tolichowki, Hyderabad. Call +91 86886 70527.">
 <link rel="canonical" href="https://jay87-jpg.github.io/thread-room-tailor/">
-<meta property="og:title" content="Thread Room tailoring (sample)">
-<meta property="og:description" content="Send your measurements or book a fitting visit. Women, men and kids. Sample site.">
-<meta name="theme-color" content="#1E2350">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Thread Room tailoring studio">
+<meta property="og:description" content="Type your measurements and watch the pattern take your shape.">
+<meta property="og:image" content="https://jay87-jpg.github.io/thread-room-tailor/img/hero.webp">
+<meta name="theme-color" content="#2F5E4E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Thread Room (sample)","description":"Sample site for a tailoring studio. Replace with real details before launch."}</script>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Thread Room","description":"Tailoring studio. Made-to-measure clothes for women, men and kids, plus alterations.","telephone":"+91-8688670527","url":"https://jay87-jpg.github.io/thread-room-tailor/","image":"https://jay87-jpg.github.io/thread-room-tailor/img/hero.webp","founder":{"@type":"Person","name":"Farah Siddiqui"},"address":{"@type":"PostalAddress","addressLocality":"Tolichowki, Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}</script>
 <style>
-:root{--navy:#1E2350;--chalk:#F7F7F4;--pink:#F2B8C6;--silver:#B9BEC9;--line:#D9DBE2;--slate:#4C5269;--rose:#B04A66}
+:root{--mat:#2F5E4E;--mat2:#264D40;--paper:#F4F2EF;--ink:#22201F;--chalk:#F5F7F2;--thread:#B3262E;--blue:#3D6FB6;--mute:#5E5A56;--line:#DEDAD4;--silver:#A9C2B8}
 *{box-sizing:border-box}
-body{margin:0;background:var(--chalk);color:var(--navy);font:400 19px/1.6 Jost,system-ui,sans-serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.6 "Red Hat Display",system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-80px;background:var(--pink);color:var(--navy);padding:10px 16px;z-index:9}
+:focus-visible{outline:3px solid var(--thread);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:10px 16px;z-index:40}
 .skip:focus{top:12px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
-.stage{position:sticky;top:0;height:100vh;background:var(--navy);color:var(--chalk);display:flex;flex-direction:column;padding:28px clamp(20px,3vw,44px)}
-.stage .brand{font:800 26px "Bodoni Moda",serif;letter-spacing:.01em}
-.stage .brand span{font:400 15px Jost,sans-serif;display:block;color:var(--silver);letter-spacing:0}
+.wrap{width:min(1220px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-weight:900;letter-spacing:-.03em;line-height:1}
+h2{font-size:clamp(36px,5.2vw,66px);margin:0 0 16px;max-width:15ch}
+.lede{font-size:clamp(19px,2vw,22px);color:var(--mute);max-width:46ch;margin:0}
+section{padding:clamp(72px,10vw,128px) 0}
+.btn{min-height:60px;padding:0 26px;border-radius:6px;border:0;font-weight:700;font-size:19px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.t{background:var(--thread);color:#fff}
+.btn.k{background:var(--ink);color:#fff}
+.btn.o{border:2px solid currentColor;background:transparent}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* stitched line: the studio's mark */
+.stitch{height:0;border-top:3px dashed var(--thread);width:120px;margin:0 0 26px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(20px,3vw,40px)}
+.logo{font-weight:900;font-size:26px;letter-spacing:-.04em;text-decoration:none}
+.logo span{color:var(--thread)}
+.top nav{display:flex;gap:6px;align-items:center}
+.top nav a{text-decoration:none;font-weight:500;font-size:17px;padding:10px 12px;border-radius:6px}
+.top nav a:hover{background:var(--line)}
+.top nav a.c{background:var(--ink);color:#fff;padding:10px 18px}
+@media (max-width:760px){.top nav a:not(.c){display:none}}
+
+.hero{padding:clamp(10px,2vw,30px) 0 clamp(60px,8vw,100px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,124px);margin:0 0 24px;letter-spacing:-.05em;max-width:9ch}
+.hero p{font-size:clamp(19px,2vw,23px);color:var(--mute);max-width:34ch;margin:0 0 30px}
+.hph{position:relative}
+.hph img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:4px}
+.hph img.small{position:absolute;width:42%;aspect-ratio:1;left:-12%;bottom:-8%;border:8px solid var(--paper)}
+@media (max-width:820px){.hgrid{grid-template-columns:1fr}.hph img{aspect-ratio:4/3.4}.hph img.small{display:none}}
+
+/* order: cutting mat + card */
+.order{padding:0;background:#fff;border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.stage{position:sticky;top:0;height:100vh;background-color:var(--mat);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px;color:var(--chalk);display:flex;flex-direction:column;padding:28px clamp(20px,3vw,44px)}
+.stage .brand{font-weight:900;font-size:24px;letter-spacing:-.03em}
+.stage .brand span{font-weight:400;font-size:15px;display:block;color:var(--silver);letter-spacing:0}
 .diagram{flex:1;display:grid;place-items:center;min-height:0}
 .diagram svg{width:100%;height:100%;max-width:560px;max-height:82%;overflow:visible}
-.garment{fill:rgba(247,247,244,.06);stroke:var(--chalk);stroke-width:2.5;stroke-linejoin:round;transition:d .35s cubic-bezier(.2,.8,.2,1)}
+.garment{fill:rgba(245,247,242,.08);stroke:var(--chalk);stroke-width:2.5;stroke-linejoin:round;transition:d .35s cubic-bezier(.2,.8,.2,1)}
 .mline{stroke:var(--silver);stroke-width:2;stroke-dasharray:6 6;fill:none}
-.mtext{fill:var(--silver);font:500 15px Jost,sans-serif}
+.mtext{fill:var(--silver);font:500 15px "Red Hat Display",sans-serif}
 .m.set .mtext{fill:var(--chalk)}
-.m.on .mline{stroke:var(--pink);stroke-dasharray:none;stroke-width:3}
-.m.on .mtext{fill:var(--pink);font-weight:600}
+.m.on .mline{stroke:#FFD4D6;stroke-dasharray:none;stroke-width:3}
+.m.on .mtext{fill:#FFD4D6;font-weight:700}
 .visiting .m{opacity:.35}
 .stage .caption{font-size:15px;color:var(--silver);margin:0}
-.paper{padding:clamp(28px,5vw,72px) clamp(20px,5vw,72px) 80px;min-width:0}
-.sample{font-size:15px;color:var(--slate);border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 30px}
-h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing:-.01em}
-.intro{font-size:22px;max-width:32ch;margin:18px 0 0;color:var(--slate)}
-.card{margin-top:44px;background:#fff;border:1px solid var(--line);padding:26px clamp(18px,3vw,32px) 30px;position:relative}
-.card::before{content:"";position:absolute;left:22px;right:22px;top:-1px;height:6px;background:repeating-linear-gradient(90deg,var(--navy) 0 1px,transparent 1px 10px)}
-.card h2{font:500 32px/1.1 "Bodoni Moda",serif;margin:8px 0 18px}
-.q{font-weight:600;font-size:17px;margin:20px 0 8px;color:var(--navy)}
+.paper{padding:clamp(28px,5vw,64px) clamp(20px,4vw,64px) 64px;min-width:0}
+.paper .ttl{font-size:clamp(34px,4.4vw,54px);margin:0 0 10px}
+.paper .intro{color:var(--mute);max-width:40ch;margin:0}
+.card{margin-top:32px;background:var(--paper);border-radius:6px;padding:26px clamp(18px,3vw,32px) 30px;position:relative}
+.card::before{content:"";position:absolute;left:14px;right:14px;top:10px;border-top:2px dashed rgba(179,38,46,.45)}
+.card h2{font-size:30px;margin:14px 0 14px}
+.q{font-weight:700;font-size:17px;margin:20px 0 8px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .seg div,.chips div{position:relative}
 .seg input,.chips input{position:absolute;opacity:0;pointer-events:none}
-.seg label{display:grid;place-items:center;text-align:center;min-height:54px;border:1px solid var(--navy);cursor:pointer;font-weight:500;padding:6px 8px;line-height:1.25}
-.seg label small{display:block;font-weight:400;font-size:14px;color:var(--slate)}
-.seg input:checked+label{background:var(--navy);color:var(--chalk)}
+.seg label{display:grid;place-items:center;text-align:center;min-height:56px;border:2px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;font-weight:500;padding:6px 8px;line-height:1.25}
+.seg label small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.seg input:checked+label{background:var(--mat);border-color:var(--mat);color:var(--chalk)}
 .seg input:checked+label small{color:var(--silver)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--silver);border-radius:24px;cursor:pointer;font-weight:500;background:#fff}
-.chips input:checked+label{border-color:var(--navy);background:var(--navy);color:var(--chalk)}
-.seg input:focus-visible+label,.chips input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.chips label{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:24px;cursor:pointer;font-weight:500;background:#fff}
+.chips input:checked+label{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg input:focus-visible+label,.chips input:focus-visible+label{outline:3px solid var(--thread);outline-offset:2px}
 .meas{display:grid;gap:4px;margin-top:6px}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.mrow label{font-weight:600}
-.mrow label small{display:block;font-weight:400;color:var(--slate);font-size:15px}
-.mrow .in{display:flex;align-items:center;border-bottom:2px solid var(--navy)}
+.mrow label{font-weight:700}
+.mrow label small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.mrow .in{display:flex;align-items:center;border-bottom:2px solid var(--ink)}
 .mrow input{width:100%;min-height:50px;border:0;background:transparent;font-size:22px;text-align:right;padding:0 6px}
-.mrow input::placeholder{color:#9A9FB0}
+.mrow input::placeholder{color:#9C978F}
 .mrow input:focus{outline:none}
-.mrow .in:focus-within{border-color:var(--rose)}
-.mrow .u{color:var(--slate);font-size:16px}
+.mrow .in:focus-within{border-color:var(--thread)}
+.mrow .u{color:var(--mute);font-size:16px}
 .visit[hidden],.meas[hidden]{display:none}
 .days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.days label{display:grid;place-items:center;align-content:center;min-height:62px;border:1px solid var(--navy);cursor:pointer;text-align:center;line-height:1.2;font-weight:500;padding:4px 2px}
-.days label small{font-weight:400;font-size:14px;color:var(--slate)}
-.days input:checked+label{background:var(--navy);color:var(--chalk)}
+.days label{display:grid;place-items:center;align-content:center;min-height:62px;border:2px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;text-align:center;line-height:1.2;font-weight:500;padding:4px 2px}
+.days label small{font-weight:400;font-size:14px;color:var(--mute)}
+.days input:checked+label{background:var(--mat);border-color:var(--mat);color:var(--chalk)}
 .days input:checked+label small{color:var(--silver)}
 .days div{position:relative}.days input{position:absolute;opacity:0;pointer-events:none}
-.days input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
-.vnote{font-size:16px;color:var(--slate);margin:12px 0 0}
+.days input:focus-visible+label{outline:3px solid var(--thread);outline-offset:2px}
+.vnote{font-size:16px;color:var(--mute);margin:12px 0 0}
 .fabrics{margin-top:6px}
 .fabrics[hidden]{display:none}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .fgrid div{position:relative}
 .fgrid input{position:absolute;opacity:0;pointer-events:none}
-.fgrid label{display:flex;flex-direction:column;height:100%;border:1px solid var(--silver);background:#fff;cursor:pointer;overflow:hidden}
+.fgrid label{display:flex;flex-direction:column;height:100%;border:2px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;overflow:hidden}
 .fgrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
-.fgrid label span{padding:8px 10px 10px;font-weight:600;font-size:16px;line-height:1.25}
-.fgrid label small{display:block;font-weight:400;font-size:14px;color:var(--slate);margin-top:2px}
+.fgrid label span{padding:8px 10px 10px;font-weight:700;font-size:16px;line-height:1.25}
+.fgrid label small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
 .fgrid .none{align-items:center;justify-content:center;text-align:center;min-height:140px}
-.fgrid input:checked+label{border:3px solid var(--navy)}
-.fgrid input:focus-visible+label{outline:3px solid var(--rose);outline-offset:2px}
+.fgrid input:checked+label{border:3px solid var(--mat)}
+.fgrid input:focus-visible+label{outline:3px solid var(--thread);outline-offset:2px}
 .fgrid .out{opacity:.55}
 .who{display:grid;gap:12px;margin-top:22px}
-.who label{display:grid;gap:4px;font-weight:600;font-size:17px}
-.who input,.who select{min-height:52px;border:1px solid var(--silver);padding:0 12px;background:#fff;width:100%}
-.send{margin-top:22px;width:100%;min-height:58px;border:0;background:var(--navy);color:var(--chalk);font-weight:600;font-size:19px;cursor:pointer;letter-spacing:.02em}
-.send:hover{background:#151938}
+.who label{display:grid;gap:4px;font-weight:700;font-size:17px}
+.who input,.who select{min-height:54px;border:2px solid var(--line);border-radius:6px;padding:0 12px;background:#fff;width:100%}
+.send{margin-top:22px;width:100%;min-height:60px;border:0;border-radius:6px;background:var(--thread);color:#fff;font-weight:700;font-size:19px;cursor:pointer}
+.send:hover{background:#971F26}
 .cmsg{margin:12px 0 0;font-size:17px;font-weight:500}
 .cmsg:empty{display:none}
-.cmsg.err{color:var(--rose)}
-.tip{font-size:16px;color:var(--slate);margin:14px 0 0}
-.work{margin-top:70px}
-.work h2,.studio h2{font:500 clamp(30px,4vw,44px)/1.1 "Bodoni Moda",serif;margin:0 0 6px}
-.work .lead{color:var(--slate);margin:0 0 24px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.cols h3{font:500 26px/1.1 "Bodoni Moda",serif;margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--navy)}
-.cols ul{list-style:none;margin:0;padding:0}
-.cols li{border-bottom:1px solid var(--line)}
-.cols button{width:100%;text-align:left;background:none;border:0;padding:12px 0;min-height:56px;cursor:pointer;display:grid;gap:2px}
-.cols button b{font:500 21px/1.15 "Bodoni Moda",serif}
-.cols button span{font-size:15px;color:var(--slate)}
-.cols button:hover b{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
-.studio{margin-top:70px}
-.tel{font:800 clamp(28px,5vw,40px) "Bodoni Moda",serif;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;min-height:48px;margin:4px 0 10px}
-.studio p{margin:4px 0;color:var(--slate)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.wa{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border:1px solid var(--navy);text-decoration:none;color:var(--navy);font-weight:600;background:none;cursor:pointer}
-.wa.solid{background:var(--navy);color:var(--chalk)}
-@media (max-width:1100px){.cols{grid-template-columns:1fr;gap:30px}}
+.cmsg.err{color:var(--thread)}
+.tip{font-size:16px;color:var(--mute);margin:14px 0 0}
 @media (max-width:900px){
   .split{grid-template-columns:minmax(0,1fr)}
   .stage{position:sticky;top:0;height:auto;z-index:5;padding:8px 12px 6px;display:block}
-  .stage .brand{font-size:18px;position:absolute;left:14px;top:8px;z-index:1}
+  .stage .brand{font-size:16px;position:absolute;left:14px;top:8px;z-index:1}
   .stage .brand span{display:none}
   .diagram{display:block}
   .diagram svg{max-width:none;height:min(230px,28vh);width:100%;max-height:none}
   .stage .caption{display:none}
 }
 @media (max-width:420px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}.seg label{font-size:17px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* what we make */
+.work .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:36px 0 44px}
+.work .strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.work .strip img:nth-child(2){margin-top:40px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h3{font-size:28px;margin:0 0 6px;padding-bottom:10px;border-bottom:3px dashed var(--thread)}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{border-bottom:1px solid var(--line)}
+.cols button{width:100%;text-align:left;background:none;border:0;padding:12px 0;min-height:56px;cursor:pointer;display:grid;gap:2px}
+.cols button b{font-weight:700;font-size:21px;line-height:1.15}
+.cols button span{font-size:15px;color:var(--mute)}
+.cols button:hover b{text-decoration:underline;text-decoration-color:var(--thread);text-decoration-thickness:3px;text-underline-offset:4px}
 .cols button.hasimg{grid-template-columns:72px minmax(0,1fr);column-gap:14px;align-items:center}
-.cols button.hasimg img{grid-row:1 / span 2;width:72px;height:90px;object-fit:cover;border:1px solid var(--line)}
-.studiopics{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:30px 28px;padding:6px}
+.cols button.hasimg img{grid-row:1 / span 2;width:72px;height:90px;object-fit:cover;border-radius:4px}
+@media (max-width:1000px){.cols{grid-template-columns:1fr;gap:30px}}
+@media (max-width:620px){.work .strip{grid-template-columns:1fr 1fr}.work .strip img:nth-child(3){display:none}.work .strip img:nth-child(2){margin-top:24px}}
+
+/* steps */
+.how{background:var(--ink);color:#F1EEEA}
+.how .lede{color:#BDB6AE}
+.how ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);counter-reset:s}
+.how li{counter-increment:s;border-top:3px dashed var(--thread);padding-top:22px}
+.how li::before{content:counter(s);font-weight:900;font-size:56px;line-height:1;color:#fff;display:block;margin-bottom:12px}
+.how b{font-size:24px;display:block;margin-bottom:6px}
+.how p{margin:0;color:#BDB6AE}
+@media (max-width:820px){.how ol{grid-template-columns:1fr}}
+
+/* fabric */
+.fab .fgrid2{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.fab img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.fab ul{margin:24px 0 0;padding:0;list-style:none}
+.fab li{padding:14px 0;border-top:1px solid var(--line)}
+.fab li b{display:block}
+.fab li span{color:var(--mute)}
+@media (max-width:820px){.fab .fgrid2{grid-template-columns:1fr}}
+
+/* studio */
+.studio{background:var(--mat);color:var(--chalk)}
+.studio .lede{color:#CFE0D8}
+.sgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tel{font-weight:900;font-size:clamp(34px,5vw,60px);letter-spacing:-.04em;text-decoration:none;display:inline-flex;align-items:center;min-height:48px;margin:6px 0 18px;line-height:1}
+.facts{margin:0}
+.facts div{padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+.facts dt{font-weight:700}
+.facts dd{margin:0;color:#CFE0D8}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.wa{display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border:2px solid var(--chalk);border-radius:6px;text-decoration:none;color:var(--chalk);font-weight:700;background:none;cursor:pointer}
+.wa.solid{background:var(--chalk);color:var(--mat)}
+.studio img.port{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.studiopics{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:24px}
 .studiopics[hidden]{display:none}
 .studiopics figure{margin:0}
-.studiopics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;outline:1px solid var(--navy);outline-offset:6px;background:var(--line)}
-.studiopics figcaption{font:500 18px/1.3 "Bodoni Moda",serif;margin-top:12px}
+.studiopics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;background:var(--mat2)}
+.studiopics figcaption{font-weight:500;font-size:17px;margin-top:10px}
+@media (max-width:820px){.sgrid{grid-template-columns:1fr}.studio img.port{aspect-ratio:4/3}}
+
+.faq .wrap{max-width:860px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-of-type{border-bottom:1px solid var(--line)}
+.faq summary{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-size:21px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:28px;border-top:3px dashed var(--thread);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(90deg)}
+.faq details p{margin:0 0 22px;color:var(--mute);max-width:62ch}
+footer{background:var(--ink);color:#BDB6AE;padding:32px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<a class="skip" href="#card">Skip to the measurement card</a>
+<a class="skip" href="#card">Skip to the order card</a>
+<header class="top">
+  <a class="logo" href="#">Thread<span>.</span>Room</a>
+  <nav aria-label="Main"><a href="#order">Order card</a><a href="#work">What we make</a><a href="#studio">Studio</a><a class="c" href="tel:+918688670527">Call</a></nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hgrid">
+      <div>
+        <div class="stitch" aria-hidden="true"></div>
+        <h1>Clothes cut to your shape</h1>
+        <p>A tailoring studio in Tolichowki, Hyderabad, for women, men and kids. Send your measurements, or come in and we'll measure you.</p>
+        <div class="btns"><a class="btn t" href="#order">Start an order card</a><a class="btn o" href="#studio">Visit the studio</a></div>
+      </div>
+      <div class="hph">
+        <img src="img/hero.webp" srcset="img/hero-s.webp 560w, img/hero.webp 1024w" sizes="(max-width:820px) 100vw, 46vw" alt="Hands guiding patterned cloth under a sewing machine needle" fetchpriority="high">
+        <img class="small" src="img/tape-s.webp" alt="Coloured tailor's measuring tapes" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="o-h">
 <div class="split">
   <aside class="stage" aria-label="Pattern preview">
-    <div class="brand">Thread Room<span>Tailoring studio</span></div>
+    <div class="brand">Your pattern<span>Drawn from your numbers</span></div>
     <div class="diagram">
       <svg id="pat" viewBox="0 0 420 470" role="img" aria-label="Pattern drawing that follows your measurements">
         <path class="garment" id="gpath" d=""/>
@@ -149,12 +250,11 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
     <p class="caption" id="caption">Change a number and the pattern changes shape.</p>
   </aside>
 
-  <main class="paper" id="main">
-    <p class="sample">Sample site for a made-up studio. Names and numbers are placeholders.</p>
-    <h1>Thread Room</h1>
-    <p class="intro">Clothes cut to your measurements, for women, men and kids. Send your numbers, or come in and we'll measure you.</p>
+  <div class="paper">
+    <h2 class="ttl" id="o-h">Fill in your order card</h2>
+    <p class="intro">Pick what we should make, then type your measurements. The pattern on the cutting mat takes your shape as you go.</p>
 
-    <form class="card" id="card" novalidate>
+<form class="card" id="card" novalidate>
       <h2>Your order card</h2>
 
       <p class="q" id="q-who">Who is it for?</p>
@@ -184,7 +284,7 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
           <div><input type="radio" name="slot" id="t2" value="Afternoon"><label for="t2">Afternoon</label></div>
           <div><input type="radio" name="slot" id="t3" value="Evening"><label for="t3">Evening</label></div>
         </div>
-        <p class="vnote">We reply on WhatsApp with an exact time. A fitting takes about as long as a cup of tea. Placeholder: add your real opening hours.</p>
+        <p class="vnote">We reply on WhatsApp with an exact time. A fitting takes about as long as a cup of tea.</p>
       </div>
 
       <div class="who">
@@ -201,29 +301,85 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
       <p class="cmsg" id="cmsg" role="status"></p>
       <p class="tip" id="tip">Measure over thin clothes, tape snug but not tight. Leave out any you don't know, we'll take them at the fitting.</p>
     </form>
+  </div>
+</div>
+  </section>
 
-    <section class="work" aria-labelledby="h-w">
+  <section class="work" id="work" aria-labelledby="h-w">
+    <div class="wrap">
       <h2 id="h-w">What we make</h2>
-      <p class="lead">Tap any item to start a card for it. Prices are given at the fitting.</p>
+      <p class="lede">Tap any item to start an order card for it. We give the price at the fitting, once we've seen the fabric and the design.</p>
+      <div class="strip">
+        <img src="img/machine-s.webp" alt="A sewing machine on a work table with pins and thread" loading="lazy">
+        <img src="img/fabric-s.webp" alt="A sewing machine stitching a piece of cloth" loading="lazy">
+        <img src="img/thread-s.webp" alt="Reels of cotton sewing thread" loading="lazy">
+      </div>
       <div class="cols" id="cols"></div>
-      <p class="tip">Alterations too, for any of these: hems, sides and sleeves.</p>
-    </section>
+      <p class="lede" style="margin-top:30px;font-size:18px">Alterations too, for any of these: hems, sides and sleeves.</p>
+    </div>
+  </section>
 
-    <section class="studio" aria-labelledby="h-s">
-      <h2 id="h-s">The studio</h2>
-      <a class="tel" href="tel:+910000000000">+91 00000 00000</a>
-      <p>[Tailor's name], placeholder</p>
-      <p>Address: add yours. Hours: add yours.</p>
-      <p>The number above is a sample placeholder.</p>
+  <section class="how" aria-labelledby="h-h">
+    <div class="wrap">
+      <h2 id="h-h">From your numbers to a finished piece</h2>
+      <p class="lede">Most pieces need one fitting before the final stitching.</p>
+      <ol>
+        <li><b>Send your card</b><p>Type your measurements here, or book a visit and we measure you.</p></li>
+        <li><b>Come for a fitting</b><p>Try it on, tell us what to change. We pin it and adjust.</p></li>
+        <li><b>Collect it</b><p>We message you on WhatsApp when it's pressed and ready.</p></li>
+      </ol>
+    </div>
+  </section>
 
-      <div class="links">
-        <button type="button" class="wa solid" id="bookvisit">Book a measuring visit</button>
-        <a class="wa" href="https://wa.me/910000000000" target="_blank" rel="noopener">Message on WhatsApp</a>
+  <section class="fab" aria-labelledby="h-f">
+    <div class="wrap fgrid2">
+      <div>
+        <h2 id="h-f">Bring your fabric, or pick ours</h2>
+        <p class="lede">Choose in the order card, or decide at the fitting.</p>
+        <ul>
+          <li><b>Your own fabric</b><span>Bring it to the fitting. We tell you if there's enough.</span></li>
+          <li><b>From the studio</b><span>Pick a sample in the order card, then see and feel the real cloth here.</span></li>
+          <li><b>Linings and buttons</b><span>We match them to your fabric.</span></li>
+        </ul>
+      </div>
+      <img src="img/cloth-s.webp" srcset="img/cloth-s.webp 560w, img/cloth.webp 1024w" sizes="(max-width:820px) 100vw, 42vw" alt="Patterned fabric under the needle of a sewing machine" loading="lazy">
+    </div>
+  </section>
+
+  <section class="studio" id="studio" aria-labelledby="h-s">
+    <div class="wrap">
+      <div class="sgrid">
+        <div>
+          <h2 id="h-s">The studio</h2>
+          <p class="lede">Measurements, fittings and collection all happen here.</p>
+          <a class="tel" href="tel:+918688670527">+91 86886 70527</a>
+          <dl class="facts">
+            <div><dt>Tailor</dt><dd>Farah Siddiqui</dd></div>
+            <div><dt>Where</dt><dd>Tolichowki, Hyderabad</dd></div>
+            <div><dt>Visits</dt><dd>Book a time on WhatsApp</dd></div>
+          </dl>
+          <div class="links">
+            <button type="button" class="wa solid" id="bookvisit">Book a measuring visit</button>
+            <a class="wa" href="https://wa.me/918688670527" target="_blank" rel="noopener">Message on WhatsApp</a>
+          </div>
+        </div>
+        <img class="port" src="img/studio-s.webp" srcset="img/studio-s.webp 560w, img/studio.webp 1024w" sizes="(max-width:820px) 100vw, 40vw" alt="A tailor's measuring tape" loading="lazy">
       </div>
       <ul class="studiopics" id="studiopics" aria-label="Photos of the studio" hidden></ul>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="h-q">
+    <div class="wrap">
+      <h2 id="h-q">Before you order</h2>
+      <details><summary>How long does it take?</summary><p>It depends on the piece and how busy we are. We tell you the date when we confirm your order.</p></details>
+      <details><summary>I don't know how to measure myself.</summary><p>Leave out the numbers you're not sure of, or book a visit and we take them all.</p></details>
+      <details><summary>Can you copy a piece I already have?</summary><p>Yes. Bring the piece that fits you well and we take the measurements from it.</p></details>
+      <details><summary>Do you do alterations?</summary><p>Yes: hems, taking in or letting out, and sleeves, for most clothes.</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Thread Room tailoring studio, Tolichowki, Hyderabad</span><span><a href="credits.html">Photo credits</a></span></div></footer>
 <script>
 (() => {
   // Default sizes (cm) only shape the drawing until real numbers are typed. They are not size charts.
@@ -477,7 +633,7 @@ h1{font:800 clamp(52px,7vw,96px)/.95 "Bodoni Moda",serif;margin:0;letter-spacing
       text = `Hello Thread Room, here is my measurement card.\nFor: ${who}, ${g.n}\n${lines}\nFabric: ${fabText()}\nName: ${name}`;
     }
     save();
-    window.open('https://wa.me/910000000000?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    window.open('https://wa.me/918688670527?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.classList.remove('err');
     m.textContent = 'WhatsApp opened with your ' + (val('mode') === 'visit' ? 'visit request' : 'card') + '. Press send there to finish.';
   });
