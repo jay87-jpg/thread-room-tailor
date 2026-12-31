@@ -11,6 +11,7 @@
 <meta property="og:description" content="Type your measurements and watch the pattern take your shape.">
 <meta property="og:image" content="https://jay87-jpg.github.io/thread-room-tailor/img/hero.webp">
 <meta name="theme-color" content="#2F5E4E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -18,6 +19,7 @@
 <style>
 :root{--mat:#2F5E4E;--mat2:#264D40;--paper:#F4F2EF;--ink:#22201F;--chalk:#F5F7F2;--thread:#B3262E;--blue:#3D6FB6;--mute:#5E5A56;--line:#DEDAD4;--silver:#A9C2B8}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 19px/1.6 "Red Hat Display",system-ui,sans-serif}
 img{display:block;max-width:100%}
@@ -209,6 +211,36 @@ section{padding:clamp(72px,10vw,128px) 0}
 .faq summary::after{content:"";width:28px;border-top:3px dashed var(--thread);transition:transform .25s;flex:none}
 .faq details[open] summary::after{transform:rotate(90deg)}
 .faq details p{margin:0 0 22px;color:var(--mute);max-width:62ch}
+
+/* need-by, order check, past work, reviews */
+.who input[type=date]{padding:0 12px}
+@media (max-width:520px){.seg.modes{grid-template-columns:1fr}.seg.modes label{min-height:60px}}
+.who small{font-weight:400;font-size:15px;color:var(--mute)}
+.who label[hidden]{display:none}
+.track{margin-top:48px;padding-top:36px;border-top:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,60px);align-items:end}
+.track h3{font-size:30px;margin:0 0 8px}
+.track p{margin:0;color:#CFE0D8}
+.track form{display:grid;grid-template-columns:1fr auto;gap:10px}
+.track label{grid-column:1/-1;font-weight:700}
+.track input{min-height:56px;border-radius:6px;border:2px solid var(--silver);background:var(--mat2);color:var(--chalk);padding:0 14px;font-size:19px;min-width:0}
+.track input::placeholder{color:#9DB5AB}
+.track .tmsg{grid-column:1/-1;margin:0;color:var(--chalk);font-weight:500;min-height:1.5em}
+@media (max-width:820px){.track{grid-template-columns:1fr}.track form{grid-template-columns:1fr}}
+.past{background:var(--paper)}
+.pastgrid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:24px}
+.pastgrid figure{margin:0;background:#fff;padding:10px 10px 14px;border-radius:4px;box-shadow:0 1px 0 var(--line)}
+.pastgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;background:var(--line)}
+.pastgrid figcaption{margin-top:10px;font-weight:500;font-size:17px}
+.reviews{background:#fff}
+.tags{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+.tags li{border:2px solid var(--line);border-left:8px solid var(--thread);border-radius:6px;padding:22px 24px;background:var(--paper)}
+.tags p{margin:0 0 12px;font-size:19px}
+.tags b{font-size:16px}
+.tags span{color:var(--mute);font-size:15px}
+.facts dd a{color:var(--chalk)}
+footer details{flex-basis:100%}
+footer summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:#fff}
+footer details p{max-width:62ch;margin:4px 0 0}
 footer{background:var(--ink);color:#BDB6AE;padding:32px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
@@ -268,9 +300,10 @@ footer a{color:#fff}
       <div class="chips" role="radiogroup" aria-labelledby="q-what" id="garments"></div>
 
       <p class="q" id="q-how">How should we get your measurements?</p>
-      <div class="seg two" role="radiogroup" aria-labelledby="q-how">
-        <div><input type="radio" name="mode" id="m-self" value="self" checked><label for="m-self">I'll measure now<small>Fill in the card below</small></label></div>
-        <div><input type="radio" name="mode" id="m-visit" value="visit"><label for="m-visit">Measure me at the studio<small>Book a visit</small></label></div>
+      <div class="seg modes" role="radiogroup" aria-labelledby="q-how">
+        <div><input type="radio" name="mode" id="m-self" value="self" checked><label for="m-self">I'll measure now<small>Fill in the card</small></label></div>
+        <div><input type="radio" name="mode" id="m-visit" value="visit"><label for="m-visit">At the studio<small>Book a visit</small></label></div>
+        <div><input type="radio" name="mode" id="m-home" value="home"><label for="m-home">At my home<small>We come to you</small></label></div>
       </div>
 
       <div class="meas" id="meas"></div>
@@ -284,11 +317,14 @@ footer a{color:#fff}
           <div><input type="radio" name="slot" id="t2" value="Afternoon"><label for="t2">Afternoon</label></div>
           <div><input type="radio" name="slot" id="t3" value="Evening"><label for="t3">Evening</label></div>
         </div>
-        <p class="vnote">We reply on WhatsApp with an exact time. A fitting takes about as long as a cup of tea.</p>
+        <div class="who" id="homebox" hidden><label for="c-addr">Your area and landmark<input id="c-addr" name="addr" autocomplete="street-address" placeholder="Shaikpet, near the mosque"></label></div>
+        <p class="vnote" id="vnote">We reply on WhatsApp with an exact time. A fitting takes about as long as a cup of tea.</p>
       </div>
 
       <div class="who">
         <label for="c-name">Your name<input id="c-name" name="name" autocomplete="name"></label>
+        <label for="c-by"><span>Need it by <small>(optional)</small></span><input type="date" id="c-by" name="by"></label>
+        <label class="rush" for="c-rush" style="display:flex;align-items:center;gap:10px;font-weight:500"><input type="checkbox" id="c-rush" name="rush" style="width:24px;height:24px;min-height:0"> It's urgent. Ask if you can do a rush job.</label>
         <label for="c-fab">Fabric<select id="c-fab" name="fabric"><option>I'll bring my own</option><option>Show me what you have</option></select></label>
       </div>
       <div class="fabrics" id="fabrics" hidden>
@@ -355,8 +391,9 @@ footer a{color:#fff}
           <a class="tel" href="tel:+918688670527">+91 86886 70527</a>
           <dl class="facts">
             <div><dt>Tailor</dt><dd>Farah Siddiqui</dd></div>
-            <div><dt>Where</dt><dd>Tolichowki, Hyderabad</dd></div>
-            <div><dt>Visits</dt><dd>Book a time on WhatsApp</dd></div>
+            <div><dt>Where</dt><dd>Tolichowki, Hyderabad. <a id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Tolichowki%2C%20Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+            <div><dt>Visits</dt><dd>Book a time on WhatsApp, at the studio or at your home</dd></div>
+            <div id="hours" hidden><dt>Open</dt><dd></dd></div>
           </dl>
           <div class="links">
             <button type="button" class="wa solid" id="bookvisit">Book a measuring visit</button>
@@ -366,20 +403,45 @@ footer a{color:#fff}
         <img class="port" src="img/studio-s.webp" srcset="img/studio-s.webp 560w, img/studio.webp 1024w" sizes="(max-width:820px) 100vw, 40vw" alt="A tailor's measuring tape" loading="lazy">
       </div>
       <ul class="studiopics" id="studiopics" aria-label="Photos of the studio" hidden></ul>
+      <div class="track">
+        <div><h3>Is my order ready?</h3><p>Send your name and the order date. Farah replies with where your piece is: cutting, stitching, or ready to collect.</p></div>
+        <form id="trk" novalidate>
+          <label for="tr-n">Name on the order</label>
+          <input id="tr-n" name="n" autocomplete="name" placeholder="Name and order date">
+          <button class="wa solid" type="submit">Ask on WhatsApp</button>
+          <p class="tmsg" id="tr-m" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="past" id="past" aria-labelledby="h-p" hidden>
+    <div class="wrap">
+      <h2 id="h-p">Pieces we've stitched</h2>
+      <ul class="pastgrid" id="past-list"></ul>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="rv-h" hidden>
+    <div class="wrap">
+      <h2 id="rv-h">What customers told us</h2>
+      <p class="lede" id="rv-src" hidden><a href="#" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+      <ul class="tags" id="rv-list"></ul>
     </div>
   </section>
 
   <section class="faq" aria-labelledby="h-q">
     <div class="wrap">
       <h2 id="h-q">Before you order</h2>
-      <details><summary>How long does it take?</summary><p>It depends on the piece and how busy we are. We tell you the date when we confirm your order.</p></details>
+      <details><summary>How long does it take?</summary><p>It depends on the piece and how busy we are. We tell you the date when we confirm your order. Need it sooner? Tick "urgent" on the order card and we tell you if a rush job is possible.</p></details>
       <details><summary>I don't know how to measure myself.</summary><p>Leave out the numbers you're not sure of, or book a visit and we take them all.</p></details>
       <details><summary>Can you copy a piece I already have?</summary><p>Yes. Bring the piece that fits you well and we take the measurements from it.</p></details>
       <details><summary>Do you do alterations?</summary><p>Yes: hems, taking in or letting out, and sleeves, for most clothes.</p></details>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><span>Thread Room tailoring studio, Tolichowki, Hyderabad</span><span><a href="credits.html">Photo credits</a></span></div></footer>
+<footer><div class="wrap"><span>Thread Room tailoring studio, Tolichowki, Hyderabad</span><span id="ig" hidden><a href="#" rel="noopener">Instagram</a></span><span id="gst" hidden></span><span><a href="credits.html">Photo credits</a></span>
+<details><summary>Privacy</summary><p>No ads, no tracking, no cookies. Your measurements are saved only in this browser so you can come back to your card, and they reach us only when you press send in WhatsApp. We use them only to make your clothes.</p></details></div></footer>
 <script>
 (() => {
   // Default sizes (cm) only shape the drawing until real numbers are typed. They are not size charts.
@@ -544,12 +606,15 @@ footer a{color:#fff}
     draw();
   };
   const setMode = m => {
-    const visit = m === 'visit';
+    const home = m === 'home';
+    $('homebox').hidden = !home;
+    $('vnote').textContent = home ? 'Home visits depend on your area. We reply on WhatsApp to say if we can come and when.' : 'We reply on WhatsApp with an exact time. A fitting takes about as long as a cup of tea.';
+    const visit = m === 'visit' || home;
     meas.hidden = visit; $('visit').hidden = !visit;
     document.querySelector('.stage').classList.toggle('visiting', visit);
     $('send').textContent = visit ? 'Request a measuring visit' : 'Send card to the tailor';
     $('tip').hidden = visit;
-    $('caption').textContent = visit ? "We'll take every measurement at the studio." : 'Change a number and the pattern changes shape.';
+    $('caption').textContent = home ? "We'll take every measurement at your home." : visit ? "We'll take every measurement at the studio." : 'Change a number and the pattern changes shape.';
     $('cmsg').textContent = '';
   };
 
@@ -621,21 +686,30 @@ footer a{color:#fff}
     e.preventDefault(); if (f.elements.website.value) return;
     const g = gar(), who = sec === 'kids' ? 'Kids' : sec === 'men' ? 'Men' : 'Women', name = f.elements.name.value.trim();
     let text;
-    if (val('mode') === 'visit') {
+    const by = f.elements.by.value ? '\nNeed it by: ' + new Date(f.elements.by.value + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    const rush = f.elements.rush.checked ? '\nThis is urgent. Can you do a rush job, and does it cost extra?' : '';
+    if (val('mode') === 'home') {
+      if (!f.elements.addr.value.trim()) return fail('Add your area so we know where to come.', f.elements.addr);
+      if (!val('day')) return fail('Pick a day for the home visit.', f.querySelector('[name=day]'));
+      if (!val('slot')) return fail('Pick morning, afternoon or evening.', f.querySelector('[name=slot]'));
+      if (!name) return fail('Add your name.', f.elements.name);
+      const day = new Date(val('day') + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+      text = `Hello Thread Room, can you come to my home to measure me?\nFor: ${who}, ${g.n}\nArea: ${f.elements.addr.value.trim()}\nDay: ${day}, ${val('slot').toLowerCase()}\nFabric: ${fabText()}${by}${rush}\nName: ${name}`;
+    } else if (val('mode') === 'visit') {
       if (!val('day')) return fail('Pick a day for your visit.', f.querySelector('[name=day]'));
       if (!val('slot')) return fail('Pick morning, afternoon or evening.', f.querySelector('[name=slot]'));
       if (!name) return fail('Add your name.', f.elements.name);
       const day = new Date(val('day') + 'T00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
-      text = `Hello Thread Room, I would like to come in to be measured.\nFor: ${who}, ${g.n}\nDay: ${day}, ${val('slot').toLowerCase()}\nFabric: ${fabText()}\nName: ${name}`;
+      text = `Hello Thread Room, I would like to come in to be measured.\nFor: ${who}, ${g.n}\nDay: ${day}, ${val('slot').toLowerCase()}\nFabric: ${fabText()}${by}${rush}\nName: ${name}`;
     } else {
       if (!name) return fail('Add your name so we know whose card it is.', f.elements.name);
       const lines = keys(g).map(k => `${label(k)}: ${vals[k] ? vals[k] + ' cm' : 'take at fitting'}`).join('\n');
-      text = `Hello Thread Room, here is my measurement card.\nFor: ${who}, ${g.n}\n${lines}\nFabric: ${fabText()}\nName: ${name}`;
+      text = `Hello Thread Room, here is my measurement card.\nFor: ${who}, ${g.n}\n${lines}\nFabric: ${fabText()}${by}${rush}\nName: ${name}`;
     }
     save();
     window.open('https://wa.me/918688670527?text=' + encodeURIComponent(text), '_blank', 'noopener');
     m.classList.remove('err');
-    m.textContent = 'WhatsApp opened with your ' + (val('mode') === 'visit' ? 'visit request' : 'card') + '. Press send there to finish.';
+    m.textContent = 'WhatsApp opened with your ' + (val('mode') === 'self' ? 'card' : 'visit request') + '. Press send there to finish.';
   });
 
   try { const s = JSON.parse(localStorage.getItem('thread-room-card2') || 'null'); if (s && G[s.sec]) { sec = s.sec; gid = s.gid; vals = s.vals || {}; f.querySelector(`[name=sec][value=${sec}]`).checked = true; f.elements.name.value = s.name || ''; } } catch (_) {}
@@ -652,6 +726,39 @@ document.querySelectorAll('#cols button[data-gid]').forEach(b => { const p = pro
     const ul = document.getElementById('studiopics');
     store.forEach(s => { const li = document.createElement('li'), fig = document.createElement('figure'); fig.appendChild(mk(s.photo, s.caption || 'Thread Room studio')); if (s.caption) { const c = document.createElement('figcaption'); c.textContent = s.caption; fig.appendChild(c); } li.appendChild(fig); ul.appendChild(li); });
     ul.hidden = false;
+  }).catch(() => {});
+})();
+</script>
+<script>
+(() => {
+  // Order status question.
+  const f = document.getElementById('trk'), m = document.getElementById('tr-m');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = f.elements.n.value.trim();
+    if (!n) { m.textContent = 'Add the name on the order.'; f.elements.n.focus(); return; }
+    window.open('https://wa.me/918688670527?text=' + encodeURIComponent(`Hello Thread Room, is my order ready?\nOrder: ${n}`), '_blank', 'noopener');
+    m.textContent = 'WhatsApp opened. Press send there.';
+  });
+  const t = document.getElementById('c-by'); const d = new Date(); t.min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+})();
+(() => {
+  // Business details from owner.json. Each part stays hidden until it is filled in.
+  fetch('owner.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(o => {
+    if (!o) return;
+    const $ = id => document.getElementById(id);
+    if (o.instagram) { $('ig').querySelector('a').href = o.instagram; $('ig').hidden = false; }
+    if (o.gstin) { $('gst').textContent = 'GSTIN ' + o.gstin; $('gst').hidden = false; }
+    if (o.hours) { $('hours').querySelector('dd').textContent = o.hours; $('hours').hidden = false; }
+    if (o.googleMaps) $('map').href = o.googleMaps;
+    const work = (o.pastWork || []).filter(w => w && w.photo);
+    work.forEach(w => { const li = document.createElement('li'), fig = document.createElement('figure'), img = new Image(); img.src = w.photo; img.alt = w.caption || 'A piece stitched at Thread Room'; img.loading = 'lazy'; fig.appendChild(img); if (w.caption) { const c = document.createElement('figcaption'); c.textContent = w.caption; fig.appendChild(c); } li.appendChild(fig); $('past-list').appendChild(li); });
+    if (work.length) $('past').hidden = false;
+    const rv = (o.reviews || []).filter(r => r && r.text);
+    rv.forEach(r => { const li = document.createElement('li'), p = document.createElement('p'), b = document.createElement('b'), sp = document.createElement('span');
+      p.textContent = '\u201C' + r.text + '\u201D'; b.textContent = r.name || 'Customer'; sp.textContent = r.source ? ', ' + r.source : ''; li.append(p, b, sp); $('rv-list').appendChild(li); });
+    if (o.googleReviews) { $('rv-src').querySelector('a').href = o.googleReviews; $('rv-src').hidden = false; }
+    if (rv.length || o.googleReviews) $('reviews').hidden = false;
   }).catch(() => {});
 })();
 </script>

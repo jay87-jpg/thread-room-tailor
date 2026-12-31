@@ -1,0 +1,21 @@
+{
+  "_how": "Fill in what you have. Anything left empty stays hidden on the site. pastWork is photos of clothes you really made: put the photo in img/ and write its path, for example img/work-1.webp. Reviews must be real, copied word for word.",
+  "hours": "",
+  "googleMaps": "",
+  "instagram": "",
+  "gstin": "",
+  "pastWork": [
+    {
+      "photo": "",
+      "caption": ""
+    }
+  ],
+  "googleReviews": "",
+  "reviews": [
+    {
+      "text": "",
+      "name": "",
+      "source": "Google"
+    }
+  ]
+}
