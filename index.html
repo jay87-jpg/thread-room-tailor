@@ -260,6 +260,22 @@ h2.sew::after{content:"";display:block;width:min(220px,60%);height:3px;margin-to
 .anim .how ol.vis li>*,.anim .how ol.vis li::before{opacity:1}
 .anim .how ol.vis li:nth-child(2)>*,.anim .how ol.vis li:nth-child(2)::before{transition-delay:.7s}
 .anim .how ol.vis li:nth-child(3)>*,.anim .how ol.vis li:nth-child(3)::before{transition-delay:1.4s}
+
+/* hero motion: the stitch line runs like a machine, the needle sews, the tape photo sways */
+.hero .stitch{border-top:0;height:3px;position:relative;overflow:hidden}
+.hero .stitch::before{content:"";position:absolute;top:0;left:-20px;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--thread) 0 12px,transparent 12px 20px);animation:march .9s linear infinite}
+@keyframes march{to{transform:translateX(20px)}}
+.hph .needle{position:absolute;z-index:2;right:6%;top:5%;width:clamp(72px,14%,104px);height:auto;overflow:visible;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.needle .bar rect{fill:var(--silver)}
+.needle .bar path{fill:var(--ink)}
+.needle .bar{animation:sew .42s cubic-bezier(.77,0,.175,1) infinite alternate}
+@keyframes sew{to{transform:translateY(18px)}}
+.needle .thr{fill:none;stroke:var(--thread);stroke-width:3;stroke-linecap:round}
+.needle .plate{stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.hph img.small{transform-origin:100% 0;animation:dangle 6s ease-in-out infinite alternate}
+@keyframes dangle{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+
+.hero.rest,.hero.rest *,.hero.rest *::before,.hero.rest *::after{animation-play-state:paused!important}
 </style>
 <script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
 </head>
@@ -280,6 +296,7 @@ h2.sew::after{content:"";display:block;width:min(220px,60%);height:3px;margin-to
       </div>
       <div class="hph">
         <img src="img/hero.webp" srcset="img/hero-s.webp 560w, img/hero.webp 1024w" sizes="(max-width:820px) 100vw, 46vw" alt="Hands guiding patterned cloth under a sewing machine needle" fetchpriority="high">
+        <svg class="needle" viewBox="0 0 80 120" aria-hidden="true"><path class="thr" d="M40 8C64 18 70 44 52 62S30 100 60 116"/><g class="bar"><rect x="34" y="0" width="12" height="64" rx="3"/><path d="M40 64v30l-2.5-6h5z"/></g><path class="plate" d="M6 104h68"/></svg>
         <img class="small" src="img/tape-s.webp" alt="Coloured tailor's measuring tapes" loading="lazy">
       </div>
     </div>
@@ -782,5 +799,7 @@ document.querySelectorAll('#cols button[data-gid]').forEach(b => { const p = pro
 (()=>{const hs=[...document.querySelectorAll('main section h2[id]')].filter(h=>!h.closest('.card'));hs.forEach(h=>h.classList.add('sew'));
 const h=document.documentElement;if(!h.classList.contains('anim'))return;const seen=(els,o)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),o||{threshold:.2});els.forEach(el=>io.observe(el))};seen(hs,{threshold:.6});seen([document.querySelector('.how ol')]);})();
 </script>
+<script>
+(()=>{const h=document.querySelector('.hero');if(!h||!('IntersectionObserver' in window))return;new IntersectionObserver(([e])=>h.classList.toggle('rest',!e.isIntersecting)).observe(h)})();</script>
 </body>
 </html>
