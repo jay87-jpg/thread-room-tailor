@@ -245,7 +245,23 @@ footer{background:var(--ink);color:#BDB6AE;padding:32px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* motion round 2: headings get a stitched line sewn under them, the steps are sewn in order */
+h2.sew::after{content:"";display:block;width:min(220px,60%);height:3px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--thread) 0 12px,transparent 12px 20px)}
+.studio h2.sew::after,.how h2.sew::after{background:repeating-linear-gradient(90deg,#fff 0 12px,transparent 12px 20px)}
+.anim h2.sew::after{clip-path:inset(0 100% 0 0);transition:clip-path .9s steps(11,end)}
+.anim h2.sew.vis::after{clip-path:inset(0 0 0 0)}
+.anim .how li{border-top-color:transparent;position:relative}
+.anim .how li::after{content:"";position:absolute;left:0;right:0;top:-3px;height:3px;background:repeating-linear-gradient(90deg,var(--thread) 0 9px,transparent 9px 15px);clip-path:inset(0 100% 0 0);transition:clip-path .7s steps(14,end)}
+.anim .how ol.vis li::after{clip-path:inset(0 0 0 0)}
+.anim .how ol.vis li:nth-child(2)::after{transition-delay:.7s}.anim .how ol.vis li:nth-child(3)::after{transition-delay:1.4s}
+.anim .how li>*{opacity:0;transition:opacity .4s ease}
+.anim .how li::before{opacity:0;transition:opacity .4s ease}
+.anim .how ol.vis li>*,.anim .how ol.vis li::before{opacity:1}
+.anim .how ol.vis li:nth-child(2)>*,.anim .how ol.vis li:nth-child(2)::before{transition-delay:.7s}
+.anim .how ol.vis li:nth-child(3)>*,.anim .how ol.vis li:nth-child(3)::before{transition-delay:1.4s}
 </style>
+<script>(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('anim')})();</script>
 </head>
 <body>
 <a class="skip" href="#card">Skip to the order card</a>
@@ -761,6 +777,10 @@ document.querySelectorAll('#cols button[data-gid]').forEach(b => { const p = pro
     if (rv.length || o.googleReviews) $('reviews').hidden = false;
   }).catch(() => {});
 })();
+</script>
+<script>
+(()=>{const hs=[...document.querySelectorAll('main section h2[id]')].filter(h=>!h.closest('.card'));hs.forEach(h=>h.classList.add('sew'));
+const h=document.documentElement;if(!h.classList.contains('anim'))return;const seen=(els,o)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),o||{threshold:.2});els.forEach(el=>io.observe(el))};seen(hs,{threshold:.6});seen([document.querySelector('.how ol')]);})();
 </script>
 </body>
 </html>
